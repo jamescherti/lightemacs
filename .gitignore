@@ -1,6 +1,10 @@
 /lisp/lightemacs/init/README.md
 /lisp/local/
 /lisp/lightemacs/var/
+/lisp/lightemacs/init/pre-init.el
+/lisp/lightemacs/init/post-init.el
+/lisp/lightemacs/init/pre-early-init.el
+/lisp/lightemacs/init/post-early-init.el
 /eln-cache
 /var
 /etc
