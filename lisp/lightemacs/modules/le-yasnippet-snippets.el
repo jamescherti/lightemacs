@@ -21,7 +21,6 @@
 (require 'le-yasnippet)
 
 (use-package yasnippet-snippets
-  :demand t
   :after yasnippet)
 
 (provide 'le-yasnippet-snippets)
