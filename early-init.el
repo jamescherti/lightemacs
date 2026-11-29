@@ -162,6 +162,8 @@
     (setq minimal-emacs-load-pre-init nil)
     (setq minimal-emacs-load-post-init nil)
     (setq minimal-emacs-load-compiled-init-files t)
+    ;; TODO move to minimal-emacs.d
+    (setq package-native-compile t)
 
     ;; Load: config.el
     (let ((config-file (expand-file-name
@@ -206,6 +208,9 @@
 
       ;; Load minimal-emacs.d early-init.el
       (lightemacs-load-user-init minimal-emacs-early-init)
+
+      ;; TODO Change this in minimal-emacs.d after testing
+      (setq use-package-always-ensure t)
 
       ;; Run hooks: `lightemacs-post-early-init-hook'
       (run-hooks 'lightemacs-post-early-init-hook))))
