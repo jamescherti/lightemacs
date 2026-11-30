@@ -24,6 +24,7 @@
 
 (require 'lightemacs)
 (require 'use-package)
+(require 'cl-lib)
 
 (use-package dumb-jump
   :commands dumb-jump-xref-activate

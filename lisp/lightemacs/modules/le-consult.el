@@ -38,8 +38,7 @@
              consult-buffer-other-frame
              consult-buffer-other-tab
              consult-buffer-other-window
-             ;; TODO defer
-             ;; consult-compile-error
+             consult-compile-error
              consult-complex-command
              consult-find
              consult-flymake
@@ -116,9 +115,20 @@ them. Ensures this runs only when `crm` is loaded and Consult is in use."
     consult--process-chunk (* 2 1024 1024))
 
   :config
-  (require 'consult-imenu)
-  (require 'consult-xref)
-  (require 'consult-info)
+  (autoload 'consult-compile-error "consult-compile" nil t)
+
+  ;; Autoloads for consult-imenu.el
+  (autoload 'consult-imenu "consult-imenu" nil t)
+  (autoload 'consult-imenu-multi "consult-imenu" nil t)
+
+  ;; Autoloads for consult-info.el
+  (autoload 'consult-info "consult-info" nil t)
+
+  (autoload 'consult-xref "consult-xref" nil t)
+  (defvar xref-show-definitions-function)
+  (defvar xref-show-xrefs-function)
+  (setq xref-show-definitions-function #'consult-xref)
+  (setq xref-show-xrefs-function #'consult-xref)
 
   ;; TODO defer
   ;; (require 'consult-register)
@@ -132,7 +142,7 @@ them. Ensures this runs only when `crm` is loaded and Consult is in use."
    consult-source-bookmark consult-source-file-register
    consult-source-recent-file consult-source-project-recent-file
    ;; :preview-key "M-."
-   :preview-key '(:debounce 0.1 any))
+   :preview-key '(:debounce 0.2 any))
 
   ;; Fix `elpaca' with `with-eval-after-load'
   (if (fboundp 'lightemacs--load-cli-tools)
