@@ -32,8 +32,7 @@
   "Inhibit `global-evil-collection-unimpaired-mode' when non-nil.
 By default, the `evil-collection' package automatically activates unimpaired
 bindings globally. While these Vim-like bracket shortcuts (e.g., [b and ]b to
-cycle buffers) are convenient, they aggressively hijack the [ and ] prefixes
-across the entire editor.
+cycle buffers) are convenient, they aggressively hijack the [ and ] prefixes.
 Setting this variable to t deactivates these global overrides after
 initialization, allowing users to retain standard major-mode behaviors unless
 they explicitly opt out of the inhibition.")
