@@ -604,6 +604,26 @@ This is used by `use-package-jump-to-package-form' and
 
 (add-hook 'emacs-lisp-mode-hook #'my-elisp-imenu-add-packages 90)
 
+;;; Fringe
+
+(defvar lightemacs-fringe-width 'auto
+  "Fringe width in pixels.
+When `auto', use the current frame's character width.
+When nil, do not configure the fringe.")
+
+(defun lightemacs-setup-fringe (&optional frame)
+  "Set the fringe width based on FRAME."
+  (when lightemacs-fringe-width
+    (with-selected-frame (or frame (selected-frame))
+      (fringe-mode (if (eq lightemacs-fringe-width 'auto)
+                       (frame-char-width)
+                     lightemacs-fringe-width)))))
+
+(when lightemacs-fringe-width
+  (if (daemonp)
+      (add-hook 'after-make-frame-functions #'lightemacs-setup-fringe)
+    (lightemacs-setup-fringe)))
+
 ;;; Provide
 
 (provide 'le-default-settings)

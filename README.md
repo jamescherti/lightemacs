@@ -815,6 +815,8 @@ To enable cycling (default: enabled), add the following to your `~/.emacs.d/lisp
 
 - `lightemacs-verbose`: Enable displaying verbose messages in the `*Messages*` buffer.
 
+- `lightemacs-fringe-width`: Configure fringe width automatically (`auto`), use a fixed width in pixels (integer), or disable automatic configuration (`nil`).
+
 - `lightemacs-package-manager`: Specifies which package manager to use in Lightemacs. Choices are: `'builtin-package`, `'straight`, or `'elpaca`. This variable controls how `lightemacs-module` handles installation and configuration of packages.
 
 ### Useful functions and macros
