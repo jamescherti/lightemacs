@@ -27,8 +27,6 @@
              corfu-mode)
 
   :init
-  ;; TODO: For some reason, global-corfu-modes in lightemacs-module-setq-maybe
-  ;; isn't set
   (setq global-corfu-modes `((not erc-mode
                                   circe-mode
                                   help-mode

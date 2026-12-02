@@ -624,6 +624,84 @@ When nil, do not configure the fringe.")
       (add-hook 'after-make-frame-functions #'lightemacs-setup-fringe)
     (lightemacs-setup-fringe)))
 
+;;; org
+
+(setq org-agenda-skip-unavailable-files t
+      org-agenda-inhibit-startup t
+      org-agenda-start-day "-3d"
+      org-agenda-span 10
+      org-hide-leading-stars t
+      org-priority-faces '((?A . error)
+                           (?B . warning)
+                           (?C . shadow))
+      org-tags-column 0
+      org-startup-folded nil
+      org-src-preserve-indentation t
+      ;; Allow alphabetical lists; flexible list styles but may confuse
+      ;; automatic numbering.
+      org-list-allow-alphabetical t
+      ;; Render Org entities (e.g., \tilde) as UTF-8 characters.
+      org-pretty-entities t
+      ;; Hide markers like * / _ = ~. Cleaner view but markers are not visible
+      ;; for editing emphasis.
+      org-hide-emphasis-markers t
+      ;; Enable modules on an opt-in basis to reduce initial Org load latency.
+      org-modules nil
+      ;; Set ellipsis for folded sections. Improves folding visibility but may
+      ;; not suit all fonts.
+      org-ellipsis lightemacs-ellipsis
+      ;; Insert new headings after the current subtree instead of at point.
+      org-insert-heading-respect-content t
+      ;; It makes headline numbering bold and gives it the appearance of Org
+      ;; special keywords.
+      org-num-face '(:inherit org-special-keyword :underline nil :weight bold)
+      ;; - noexport: Prevents numbering of subtrees excluded from export.
+      ;; - nonum: Provides a convenient convention for excluding specific subtrees
+      ;;   from numbering.
+      org-num-skip-tags '("noexport" "nonum")
+      ;; Always save after archiving
+      org-archive-subtree-save-file-p t
+      ;; When nil, it will go to the end of the line before making a new line.
+      org-M-RET-may-split-line nil
+      ;; Ctrl-A/E moves to beginning/end of heading instead of line; improves
+      ;; navigation.
+      org-special-ctrl-a/e t
+      ;; Store a link to attachments when they are added, and inherit
+      ;; attachments from parent headings.
+      org-attach-store-link-p 'attached
+      org-attach-use-inheritance t
+      ;; Make TAB behave according to the language mode inside source blocks.
+      org-src-tab-acts-natively t
+      org-src-window-setup 'other-window
+      ;; Disable stepwise path completion. Direct path completion but may be
+      ;; harder to navigate long hierarchies.
+      org-outline-path-complete-in-steps nil
+      ;; Use the full outline path when refiling. Makes it easier to select the
+      ;; correct target but requires remembering or seeing the full path.
+      org-refile-use-outline-path t
+      ;; Define refile targets up to maxlevel in the current file and agenda
+      ;; files. Allows flexible refiling but may slow completion in very large
+      ;; files and requires remembering hierarchy.
+      org-refile-targets '((nil :maxlevel . 3)
+                           (org-agenda-files :maxlevel . 3))
+      ;; Require braces for sub/superscripts (e.g., _{sub} or ^{super}).
+      org-use-sub-superscripts '{}
+      ;; Indent text according to heading level. Makes outline visually clearer.
+      org-startup-indented t
+      ;; More comprehensive imenu
+      org-imenu-depth 7
+      ;; Color headlines. Improves visibility.
+      org-fontify-done-headline t
+      org-fontify-todo-headline t
+      org-fontify-quote-and-verse-blocks t
+      org-fontify-whole-heading-line t
+      ;; Prevent marking a parent to do as done if its child tasks are
+      ;; incomplete; ensures task consistency but may slow task completion when
+      ;; some subtasks are still pending.
+      org-enforce-todo-dependencies t
+      ;; Display indirect tree buffers in the current window
+      org-indirect-buffer-display 'current-window)
+
 ;;; Provide
 
 (provide 'le-default-settings)
