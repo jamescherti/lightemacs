@@ -133,6 +133,8 @@
 (nconc auto-mode-alist
        '(("\\.ebuild\\'" . sh-mode) ; Gentoo ebuilds
 
+         ("/Makefile\\.in\\'" . makefile-gmake-mode)
+
          ("/LICENSE\\'" . text-mode)
          ("rc\\'" . conf-mode)
 
