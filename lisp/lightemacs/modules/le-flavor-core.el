@@ -1,4 +1,4 @@
-;;; le-flavor-core.el --- Lightemacs Flavor: Tiny -*- lexical-binding: t -*-
+;;; le-flavor-core.el --- Lightemacs Flavor: Core -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -9,7 +9,7 @@
 
 ;;; Commentary:
 
-;; The "micro" flavor.
+;; Lightemacs Flavor: Core.
 
 ;;; Code:
 

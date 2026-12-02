@@ -1,4 +1,4 @@
-;;; le-flavor-base.el --- Lightemacs flavor: small -*- lexical-binding: t -*-
+;;; le-flavor-base.el --- Lightemacs flavor: base -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -9,7 +9,7 @@
 
 ;;; Commentary:
 
-;; Essential modules.
+;; Lightemacs flavor: base.
 
 ;;; Code:
 

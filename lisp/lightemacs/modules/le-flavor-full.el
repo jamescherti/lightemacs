@@ -1,4 +1,4 @@
-;;; le-flavor-full.el --- Lightemacs flavor: Big -*- lexical-binding: t -*-
+;;; le-flavor-full.el --- Lightemacs flavor: full -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -9,7 +9,7 @@
 
 ;;; Commentary:
 
-;; The "huge" flavor enables is a good flavor for software developers.
+;; Lightemacs flavor: full.
 
 ;;; Code:
 

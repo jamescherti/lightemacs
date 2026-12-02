@@ -1,4 +1,4 @@
-;;; le-flavor-dev.el --- Lightemacs flavor: normal (default modules) -*- lexical-binding: t -*-
+;;; le-flavor-dev.el --- Lightemacs flavor: dev -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -9,7 +9,7 @@
 
 ;;; Commentary:
 
-;; The "big" flavor enables is a good flavor for software developers.
+;; Lightemacs flavor: dev, a flavor for software developers.
 
 ;;; Code:
 
