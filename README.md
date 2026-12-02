@@ -1,4 +1,4 @@
-# Lightemacs - Fast, Lightweight, Customizable Emacs framework
+# ⚡ Lightemacs - Fast, Lightweight, Customizable Emacs framework
 
 - Author: [James Cherti](https://www.jamescherti.com/)
 - License: GPL 3.0 or later
