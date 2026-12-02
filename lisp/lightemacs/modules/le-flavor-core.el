@@ -1,4 +1,4 @@
-;;; le-flavor-tiny.el --- Lightemacs Flavor: Tiny -*- lexical-binding: t -*-
+;;; le-flavor-core.el --- Lightemacs Flavor: Tiny -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -27,6 +27,6 @@
    ;; and to group directories first.
    le-dired))
 
-(provide 'le-flavor-tiny)
+(provide 'le-flavor-core)
 
-;;; le-flavor-tiny.el ends here
+;;; le-flavor-core.el ends here

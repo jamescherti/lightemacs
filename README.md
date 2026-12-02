@@ -44,7 +44,7 @@ Start Emacs and wait for the initial package installation to complete. Open your
 (setq lightemacs-theme-name 'modus-vivendi)
 (setq lightemacs-theme-default-font "DejaVu Sans Mono")
 
-(setq lightemacs-modules '(le-flavor-normal
+(setq lightemacs-modules '(le-flavor-dev
 
                            ;; Uncomment le-group-evil to configure Vim Keybindings (evil + evil-collection)
                            ;; le-group-evil
@@ -117,7 +117,7 @@ The `~/.emacs.d/lisp/local/config.el` file serves as the primary configuration f
 
 ### Example 1
 
-Here is an example of `~/.emacs.d/lisp/local/config.el` based on **le-flavor-normal**:
+Here is an example of `~/.emacs.d/lisp/local/config.el` based on **le-flavor-dev**:
 
 ```elisp
 ;;; config.el --- Lightemacs Configuration -*- lexical-binding: t; -*-
@@ -146,10 +146,10 @@ Here is an example of `~/.emacs.d/lisp/local/config.el` based on **le-flavor-nor
 ;; (add-hook 'python-ts-mode-hook #'eglot-ensure)
 
 ;; Modules that are enabled:
-(setq lightemacs-modules '(le-flavor-normal
+(setq lightemacs-modules '(le-flavor-dev
                            le-display-line-numbers
 
-                           ;; These modules are not included in le-flavor-normal and can be uncommented
+                           ;; These modules are not included in le-flavor-dev and can be uncommented
                            ;; if you need them:
 
                            ;; NOTE: le-group-evil configures Vim Keybindings (evil + evil-collection):
@@ -183,14 +183,14 @@ Here is an example of `~/.emacs.d/lisp/local/config.el` based on **le-flavor-nor
 ;;; config.el ends here
 ```
 
-The **le-flavor-normal** flavor provides a complete setup for software development and prose writing. It integrates a modern completion and search stack (Vertico, Consult, Embark, Orderless, Marginalia, Corfu, and Cape), persistent undo history via undo-fu-session, and performance optimizations through byte-compilation and gcmh. For coding, it adds automatic code formatting (Apheleia), on-the-fly syntax checking (Flymake), snippets (YASnippet), jump-to-definition (dumb-jump), automatic indentation detection (dtrt-indent), and comprehensive code folding. It also includes dedicated major modes for Markdown, YAML, CSV, and Git configurations, full support for Emacs Lisp development with Paredit and formatting tools, and fast navigation utilities such as Avy and Expand Region. (See the [le-flavor-normal](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-normal.el) source for the full package list).
+The **le-flavor-dev** flavor provides a complete setup for software development and prose writing. It integrates a modern completion and search stack (Vertico, Consult, Embark, Orderless, Marginalia, Corfu, and Cape), persistent undo history via undo-fu-session, and performance optimizations through byte-compilation and gcmh. For coding, it adds automatic code formatting (Apheleia), on-the-fly syntax checking (Flymake), snippets (YASnippet), jump-to-definition (dumb-jump), automatic indentation detection (dtrt-indent), and comprehensive code folding. It also includes dedicated major modes for Markdown, YAML, CSV, and Git configurations, full support for Emacs Lisp development with Paredit and formatting tools, and fast navigation utilities such as Avy and Expand Region. (See the [le-flavor-dev](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev.el) source for the full package list).
 
 Notes:
 - Uncomment le-group-evil if you need evil keybindings.
 
 ### Example 2
 
-This `~/.emacs.d/lisp/local/config.el` configuration is based on [le-flavor-small](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-small.el):
+This `~/.emacs.d/lisp/local/config.el` configuration is based on [le-flavor-base](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-base.el):
 
 ```elisp
 ;;; config.el --- Lightemacs Configuration -*- lexical-binding: t; -*-
@@ -216,13 +216,13 @@ This `~/.emacs.d/lisp/local/config.el` configuration is based on [le-flavor-smal
 ;; (add-hook 'python-mode-hook #'eglot-ensure)
 ;; (add-hook 'python-ts-mode-hook #'eglot-ensure)
 
-;; le-flavor-small includes:
+;; le-flavor-base includes:
 ;; -----------------------------
-(setq lightemacs-modules '(;; le-flavor-small enables:
+(setq lightemacs-modules '(;; le-flavor-base enables:
                            ;;   le-theme le-default-settings le-dired le-savehist
                            ;;   le-elec-pair le-paren le-recentf le-saveplace
                            ;;   le-autorevert
-                           le-flavor-small
+                           le-flavor-base
                            le-display-line-numbers
 
                            ;; NOTE: le-group-evil configures Vim Keybindings (evil + evil-collection):
@@ -432,7 +432,7 @@ Next, register the module in your `~/.emacs.d/lisp/local/config.el` file by appe
 ```elisp
 ;;; config.el --- Lightemacs Config -*- lexical-binding: t; -*-
 
-(setq lightemacs-modules '(le-flavor-small
+(setq lightemacs-modules '(le-flavor-base
 
                            ;; My module
                            my-first-module
@@ -443,12 +443,12 @@ Next, register the module in your `~/.emacs.d/lisp/local/config.el` file by appe
 
 ## All the flavors
 
-- [le-flavor-tiny](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-tiny.el): A minimal setup that includes the default theme and font, improved default settings, and Dired. Always include *le-flavor-tiny* when creating your own flavor.
-- [le-flavor-small](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-small.el): Everyday essentials built on `le-flavor-tiny`, adding minibuffer history, automatic delimiter pairing, which-key, and a recent-files list.
-- [le-flavor-normal](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-normal.el): A complete setup for software development and prose writing, including a modern completion and search stack, code formatting, Flymake, snippets, code folding, and dedicated major modes.
-- [le-flavor-big](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-big.el): The most comprehensive setup. Everything in `le-flavor-normal`, plus prescient-ranked completion, Git tooling (Magit and diff-hl), compile-angel, and other productivity extras.
+- [le-flavor-core](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-core.el): A minimal setup that includes the default theme and font, improved default settings, and Dired. Always include *le-flavor-core* when creating your own flavor.
+- [le-flavor-base](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-base.el): Everyday essentials built on `le-flavor-core`, adding minibuffer history, automatic delimiter pairing, which-key, and a recent-files list.
+- [le-flavor-dev](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev.el): A complete setup for software development and prose writing, including a modern completion and search stack, code formatting, Flymake, snippets, code folding, and dedicated major modes.
+- [le-flavor-full](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-full.el): The most comprehensive setup. Everything in `le-flavor-dev`, plus prescient-ranked completion, Git tooling (Magit and diff-hl), compile-angel, and other productivity extras.
 
-## Modules that are part of le-flavor-tiny
+## Modules that are part of le-flavor-core
 
 - **le-default-settings**: Configure enhanced default settings, including improved defaults, backup files, warnings to ignore, a minibuffer depth indicator, scrolling, window behavior... *This is one of the most important modules. Keep it enabled.* This also enables default keybindings, such as "C--" (text-scale-decrease), "C-+" text-scale-increase, and "C-0" (text-scale-adjust).
 
@@ -465,9 +465,9 @@ Next, register the module in your `~/.emacs.d/lisp/local/config.el` file by appe
 (setq lightemacs-theme-default-font "Monospace")
 ```
 
-## Modules that are part of le-flavor-small
+## Modules that are part of le-flavor-base
 
-- **le-flavor-tiny**: Includes le-theme, le-default-settings, and le-dired.
+- **le-flavor-core**: Includes le-theme, le-default-settings, and le-dired.
 
 - **le-savehist**: Configures savehist, a built-in Emacs feature that preserves the minibuffer history between sessions. It saves the history of inputs in the minibuffer, such as commands, search strings, and other prompts, to a file. This allows users to retain their minibuffer history across Emacs restarts.
 

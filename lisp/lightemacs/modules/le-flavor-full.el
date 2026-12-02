@@ -1,4 +1,4 @@
-;;; le-flavor-big.el --- Lightemacs flavor: Big -*- lexical-binding: t -*-
+;;; le-flavor-full.el --- Lightemacs flavor: Big -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -16,7 +16,7 @@
 (require 'lightemacs)
 
 (lightemacs-module-load
- '(le-flavor-normal
+ '(le-flavor-dev
    le-compile-angel
 
    le-gcmh ; The Garbage Collector Magic Hack
@@ -64,6 +64,6 @@
 
 ;;; Provide
 
-(provide 'le-flavor-big)
+(provide 'le-flavor-full)
 
-;;; le-flavor-big.el ends here
+;;; le-flavor-full.el ends here

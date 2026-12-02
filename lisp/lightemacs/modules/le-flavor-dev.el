@@ -1,4 +1,4 @@
-;;; le-flavor-normal.el --- Lightemacs flavor: normal (default modules) -*- lexical-binding: t -*-
+;;; le-flavor-dev.el --- Lightemacs flavor: normal (default modules) -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -19,10 +19,10 @@
  '(;; Auto compile all .el files
    le-exec-path-from-shell
 
-   ;; le-flavor-small enables:
+   ;; le-flavor-base enables:
    ;;   le-theme le-default-settings le-dired le-savehist le-elec-pair le-paren
    ;;   le-recentf le-saveplace le-autorevert
-   le-flavor-small
+   le-flavor-base
 
    le-so-long
 
@@ -123,6 +123,6 @@
 
 ;;; Provide
 
-(provide 'le-flavor-normal)
+(provide 'le-flavor-dev)
 
-;;; le-flavor-normal.el ends here
+;;; le-flavor-dev.el ends here
