@@ -1,4 +1,4 @@
-;;; le-flavor-big.el --- Group: Default modules -*- lexical-binding: t -*-
+;;; le-flavor-big.el --- Lightemacs flavor: Big -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -9,117 +9,58 @@
 
 ;;; Commentary:
 
-;; The "big" flavor enables is a good flavor for software developers.
+;; The "huge" flavor enables is a good flavor for software developers.
 
 ;;; Code:
 
 (require 'lightemacs)
 
 (lightemacs-module-load
- '(;; Auto compile all .el files
-   le-exec-path-from-shell
+ '(le-flavor-normal
+   le-compile-angel
 
-   ;; le-flavor-essential enables:
-   ;;   le-theme le-default-settings le-dired le-savehist le-elec-pair le-paren
-   ;;   le-recentf le-saveplace le-autorevert
-   le-flavor-essential
+   le-gcmh ; The Garbage Collector Magic Hack
+   le-corfu-popupinfo
+   le-nerd-icons-corfu
 
-   le-so-long
+   le-diff-hl
+   le-magit
 
-   ;; The undo-fu package is a lightweight wrapper around Emacs' built-in undo
-   ;; system, providing more convenient undo/redo functionality while preserving
-   ;; access to the full undo history.
-   le-undo-fu
+   le-prescient
+   le-vertico-prescient
+   le-corfu-prescient
 
-   ;; The undo-fu-session package complements undo-fu by enabling the saving and
-   ;; restoration of undo history across Emacs sessions, even after restarting.
-   le-undo-fu-session
+   le-csv-mode
+   le-git-modes
 
-   ;; `dired': Filter dotfiles, omit files, and files listed in .gitignore
-   le-dired-filter
+   le-dumb-jump
 
-   ;; Corfu enhances in-buffer completion by displaying a compact popup with
-   ;; current candidates, positioned either below or above the point. Candidates
-   ;; can be selected by navigating up or down.
-   le-corfu
+   ;; Code Folding
+   ;; Includes:
+   ;;   le-outline-indent le-hideshow le-treesit-fold le-kirigami
+   le-group-code-folding
 
-   ;; (Cape integrates with corfu)
-   ;;
-   ;; Cape, or Completion At Point Extensions, extends the capabilities of
-   ;; in-buffer completion. It integrates with Corfu or the default completion
-   ;; UI, by providing additional backends through
-   ;; completion-at-point-functions.
-   le-cape
+   ;; Elisp
+   le-elisp-autofmt
+   le-page-break-lines
 
-   ;; (Vertico, Consult, and Embark collectively enhance Emacs' completion and
-   ;; navigation capabilities.)
-   ;;
-   ;; Vertico provides a vertical completion interface, making it easier to
-   ;; navigate and select from completion candidates (e.g., when M-x is
-   ;; pressed).
-   le-vertico
+   ;; The bufferfile package provides helper functions
+   ;; to delete, rename, or copy buffer files.
+   le-bufferfile
 
-   ;; (Vertico, Consult, and Embark collectively enhance Emacs' completion and
-   ;; navigation capabilities.)
-   ;;
-   ;; Consult offers a suite of commands for efficient searching, previewing,
-   ;; and interacting with buffers, file contents, and more, improving various
-   ;; tasks.
-   le-consult
+   ;; The persist-text-scale Emacs package provides
+   ;; `persist-text-scale-mode', which ensures that all
+   ;; adjustments made with `text-scale-increase' and
+   ;; `text-scale-decrease' are persisted and restored
+   ;; across sessions.
+   le-persist-text-scale
 
-   ;; (Vertico, Consult, and Embark collectively enhance Emacs' completion and
-   ;; navigation capabilities.)
-   ;;
-   ;; Embark integrates with these tools to provide context-sensitive actions
-   ;; and quick access to commands based on the current selection, further
-   ;; improving user efficiency and workflow within Emacs. Together, they create
-   ;; a cohesive and powerful environment for managing completions and
-   ;; interactions.
-   le-embark
-
-   ;; Integration between Embark and Consult
-   le-embark-consult
-
-   ;; Enable flexible, unordered matching (Orderless) for Vertico. This allows
-   ;; typing multiple parts of a candidate in any order, making it easier to
-   ;; find functions, variables, or files even if you only remember fragments.
-   ;;
-   ;; Example in Vertico:
-   ;; - Typing "main test" matches "test_main.py"
-   ;; - Typing "read me" matches "README.md"
-   le-orderless
-
-   ;; Marginalia enriches minibuffer completions with contextual annotations. It
-   ;; Enhances Vertico by adding rich annotations to completion candidates, such
-   ;; as file sizes, documentation, or metadata.
-   le-marginalia
-
-   ;; prescient.el is a library for sorting and
-   ;; filtering lists of candidates, such as those
-   ;; presented by packages like Vertico or Corfu.
-
-   ;; Filetypes
-   le-markdown-mode
-   le-maybe-yaml-ts
-
-   ;; This package provides functions to detects the
-   ;; indentation offset used in existing source code
-   ;; files and automatically adjusts Emacs settings
-   ;; accordingly, thereby simplifying the editing of
-   ;; files created in external environments.
-   le-dtrt-indent
-
-   ;; Development
-   le-yasnippet
-   le-yasnippet-snippets
-   le-flymake
-
-   ;; Development: Elisp
-   ;; le-group-emacs-lisp includes:
-   ;;   le-highlight-defined le-aggressive-indent le-easy-escape
-   le-group-emacs-lisp
-
-   le-which-key))
+   ;; Misc
+   le-helpful
+   le-avy
+   le-expand-region
+   le-org-appear
+   le-stripspace))
 
 ;;; Provide
 

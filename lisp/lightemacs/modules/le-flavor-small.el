@@ -1,4 +1,4 @@
-;;; le-flavor-essential.el --- Essential modules -*- lexical-binding: t -*-
+;;; le-flavor-small.el --- Lightemacs flavor: small -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -16,7 +16,7 @@
 (require 'lightemacs)
 
 (lightemacs-module-load
- '(le-flavor-micro
+ '(le-flavor-tiny
 
    ;; Preserve the minibuffer history between sessions. It saves the history of
    ;; inputs in the minibuffer, such as commands, search strings, and other
@@ -46,6 +46,6 @@
 
 ;;; Provide
 
-(provide 'le-flavor-essential)
+(provide 'le-flavor-small)
 
-;;; le-flavor-essential.el ends here
+;;; le-flavor-small.el ends here

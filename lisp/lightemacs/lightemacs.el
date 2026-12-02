@@ -30,7 +30,7 @@
 (defvar lightemacs-lisp-directory user-emacs-directory)
 
 (defvar lightemacs-modules '(;; Default modules
-                             le-flavor-big
+                             le-flavor-normal
 
                              ;; Vim keybindings (DISABLED)
                              ;; --------------------------
@@ -438,7 +438,7 @@ Insert a configuration template when creating config.el."
                          ";;; Commentary:\n"
                          ";; Lightemacs configuration.\n\n"
                          ";;; Code:\n\n"
-                         "(setq lightemacs-modules '(le-flavor-big))\n\n"
+                         "(setq lightemacs-modules '(le-flavor-normal))\n\n"
                          ";;; config.el ends here\n"))))
     (when (buffer-live-p buffer)
       (with-current-buffer buffer
