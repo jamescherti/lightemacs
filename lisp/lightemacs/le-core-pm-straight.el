@@ -4,7 +4,7 @@
 ;; URL: https://github.com/jamescherti/lightemacs
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: maint
-;; Version: 0.0.9
+;; Version: 0.9.9
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Commentary:
@@ -16,6 +16,7 @@
 ;;; Require
 
 (require 'lightemacs)
+(require 'use-package-core) ; `use-package-defaults'
 
 ;;; Bootstrap
 
@@ -49,12 +50,15 @@
 _NAME is the package name supplied by `use-package'."
   (equal (plist-get args :ensure) '(nil)))
 
+(declare-function use-package-normalize/:straight
+                  "straight"
+                  (name-symbol keyword args))
+
 (defun lightemacs--straight-use-package-disabled-value (name _args)
   "Return the normalized value of `:straight nil' for package NAME.
 _ARGS is the normalized declaration supplied by `use-package'."
   (use-package-normalize/:straight name :straight '(nil)))
 
-(require 'use-package-core)
 (add-to-list 'use-package-defaults
              '(:straight lightemacs--straight-use-package-disabled-value
                          lightemacs--straight-use-package-ensure-disabled-p))

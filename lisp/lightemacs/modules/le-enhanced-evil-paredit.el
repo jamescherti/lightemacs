@@ -4,7 +4,7 @@
 ;; URL: https://github.com/jamescherti/lightemacs
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: maint
-;; Version: 0.0.9
+;; Version: 0.9.9
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Commentary:
@@ -27,6 +27,7 @@
 
 (use-package enhanced-evil-paredit
   :after evil
+  :commands enhanced-evil-paredit-mode
   :preface
   (defun enhanced-evil-paredit--evil-snipe-setup ()
     "Remove the S keybinding for `evil-snipe'."

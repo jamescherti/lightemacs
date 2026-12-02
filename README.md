@@ -404,7 +404,7 @@ You can define your own modules to extend the configuration. For instance, creat
 ;; URL: https://github.com/jamescherti/lightemacs
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: maint
-;; Version: 0.0.9
+;; Version: 0.9.9
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Commentary:
