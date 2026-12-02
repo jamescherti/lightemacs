@@ -22,10 +22,21 @@
 (use-package savehist
   :ensure nil
   :commands savehist-mode
+
   :init
   (lightemacs-module-hooks savehist
     savehist-mode
-    '(lightemacs-after-init-hook)))
+    '(lightemacs-after-init-hook))
+
+  :config
+  ;; Do not persist Tree-sitter grammar installation directory history. This
+  ;; prevents installation failures caused by reusing temporary, outdated, or
+  ;; invalid directories that may point to locations without writable access or
+  ;; where compiled Tree-sitter grammar libraries (.so files) should not be
+  ;; installed.
+  ;; TODO Emacs bug report?
+  (add-to-list 'savehist-ignored-variables
+               'treesit--install-language-grammar-out-dir-history))
 
 (provide 'le-savehist)
 

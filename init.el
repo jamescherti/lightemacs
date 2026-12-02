@@ -141,8 +141,14 @@
   (setq treesit-extra-load-path nil))
 
 (let ((ts-dir (expand-file-name "tree-sitter" lightemacs-var-directory)))
-  (add-to-list 'treesit-extra-load-path ts-dir))
+  ;; Add user directory to treesit load path.
+  (add-to-list 'treesit-extra-load-path ts-dir)
 
+  ;; Interactive grammar installation ignores `treesit-extra-load-path' and
+  ;; relies on history. Update it to match the user directory. Fixes bugs where
+  ;; grammar prompts default to incorrect system paths.
+  ;; TODO Emacs bug report?
+  (setq treesit--install-language-grammar-out-dir-history (list ts-dir)))
 ;;; Inject the configuration into the async native compiler environment
 
 (setq native-comp-async-env-modifier-form

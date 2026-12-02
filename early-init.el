@@ -105,6 +105,7 @@
           (expand-file-name "init/" lightemacs-builtin-lisp-directory))
     (setq custom-theme-directory
           (expand-file-name "themes/" lightemacs-user-directory))
+
     ;; early-init.el starts here
     (push lightemacs-builtin-lisp-directory load-path)
 
