@@ -162,8 +162,6 @@
     (setq minimal-emacs-load-pre-init nil)
     (setq minimal-emacs-load-post-init nil)
     (setq minimal-emacs-load-compiled-init-files t)
-    ;; TODO move to minimal-emacs.d
-    (setq package-native-compile t)
 
     ;; Load: config.el
     (let ((config-file (expand-file-name

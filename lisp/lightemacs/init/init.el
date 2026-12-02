@@ -1,4 +1,6 @@
-;;; init.el --- Init -*- lexical-binding: t; -*-
+;;; init.el --- minimal-emacs.d init.el -*- lexical-binding: t; -*-
+
+;; Copyright (C) 2024-2026 James Cherti | https://www.jamescherti.com/contact/
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/minimal-emacs.d
@@ -423,6 +425,10 @@ This should be called after changing `auto-save-list-file-prefix'."
 ;;; Text editing, indent, font, and formatting
 
 (setq
+ ;; The default step jumps text size too much per press and skips intermediate
+ ;; sizes. This gives finer control when zooming in or out.
+ text-scale-mode-step 1.06
+
  ;; Avoid automatic frame resizing when adjusting settings.
  global-text-scale-adjust-resizes-frames nil
 
