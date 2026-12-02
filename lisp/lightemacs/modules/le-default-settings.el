@@ -312,7 +312,7 @@ ARGS are the arguments passed to the original function."
   (advice-add 'yes-or-no-p :around 'lightemacs--empty-minibuffer)
   (advice-add 'y-or-n-p :around 'lightemacs--empty-minibuffer))
 
-;;; `term' and `ansi-term'
+;;; `term' and `ansi-term': Optimize
 
 ;; `term' and `ansi-term' are built-in Emacs terminal emulators that allow
 ;; interaction with a shell as if it were running in a standalone terminal
@@ -333,6 +333,25 @@ When non-nil, `lightemacs--lightemacs-process-buffers-optimize' runs in
 
 (when lightemacs-term-optimize
   (add-hook 'term-mode-hook #'lightemacs--lightemacs-process-buffers-optimize t))
+
+;;; `term' and `ansi-term': Close on exit
+
+(defvar term-kill-buffer-on-exit t
+  "Kill term buffers when the attached process terminates.")
+
+(defun lightemacs-term-close-on-exit (process _event)
+  "Close the buffer when PROCESS finishes with EVENT."
+  (when (and term-kill-buffer-on-exit
+             (memq (process-status process) '(exit signal)))
+    (kill-buffer (process-buffer process))))
+
+(defun lightemacs-term-exec-hook ()
+  "Attach the sentinel to the terminal process."
+  (let ((proc (get-buffer-process (current-buffer))))
+    (when proc
+      (set-process-sentinel proc #'lightemacs-term-close-on-exit))))
+
+(add-hook 'term-exec-hook #'lightemacs-term-exec-hook)
 
 ;;; Disable terminal in some global modes
 

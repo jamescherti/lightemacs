@@ -28,20 +28,21 @@
 (use-package enhanced-evil-paredit
   :after evil
   :commands enhanced-evil-paredit-mode
+  :init
+  (lightemacs-module-hooks enhanced-evil-paredit
+    enhanced-evil-paredit-mode
+    '(paredit-mode-hook))
+
   :preface
   (defun enhanced-evil-paredit--evil-snipe-setup ()
     "Remove the S keybinding for `evil-snipe'."
     (when (fboundp 'evil-define-key*)
       (evil-define-key* 'normal enhanced-evil-paredit-mode-map (kbd "S") nil)))
 
-  :init
+  :config
   ;; Remove the S keybinding from `enhanced-evil-paredit-mode-map' for
   ;; `evil-snipe'.
-  (add-hook 'evil-snipe-mode-hook #'enhanced-evil-paredit--evil-snipe-setup)
-
-  (lightemacs-module-hooks enhanced-evil-paredit
-    enhanced-evil-paredit-mode
-    '(paredit-mode-hook)))
+  (add-hook 'evil-snipe-mode-hook #'enhanced-evil-paredit--evil-snipe-setup))
 
 (provide 'le-enhanced-evil-paredit)
 

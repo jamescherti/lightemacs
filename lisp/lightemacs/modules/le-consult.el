@@ -149,6 +149,13 @@ them. Ensures this runs only when `crm` is loaded and Consult is in use."
       (lightemacs--load-cli-tools)
     (error "Undefined: lightemacs--load-cli-tools"))
 
+
+  ;; consult-preview-excluded-files: This variable already excludes remote
+  ;; (Tramp) and .gpg files by default. You can expand this list of regular
+  ;; expressions to exclude .min.js, .lock, or .sqlite files, preventing Emacs
+  ;; from choking if you accidentally preview a heavy, unreadable file.
+  (add-to-list 'consult-preview-excluded-files "\\.asc\\'")
+
   (setq consult-fd-args
         (concat (if lightemacs--fdfind-executable
                     lightemacs--fdfind-executable
