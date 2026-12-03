@@ -101,7 +101,17 @@
 ;;; Prepare hook `lightemacs-after-init-hook'
 
 (defun lightemacs--run-after-init-hook ()
-  "Run `lightemacs-after-init-hook' at the appropriate time."
+  "Run `lightemacs-after-init-hook' at the appropriate time.
+
+This function bridges `lightemacs-after-init-hook' to the real startup hook.
+It is added as a handler to `elpaca-after-init-hook' when
+`lightemacs-package-manager' is `elpaca', or to `after-init-hook' otherwise, so
+that `lightemacs-after-init-hook' runs only after the package manager has
+finished its own initialization.
+
+After running `lightemacs-after-init-hook' it removes itself from the underlying
+hook, so the hook fires exactly once per Emacs session. The removal is done in
+an `unwind-protect', so it happens even if a hook function signals an error."
   (unwind-protect
       (run-hooks 'lightemacs-after-init-hook)
     (cond
