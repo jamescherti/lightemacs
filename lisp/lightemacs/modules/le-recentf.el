@@ -28,8 +28,9 @@
 
 ;; Global variables
 
-(defvar lightemacs-recentf-cleanup-and-auto-save-interval 550
-  "Interval in seconds for running `recentf-cleanup' and `recentf-save-list'.")
+(defvar lightemacs-recentf-cleanup-and-save-idle-interval 550
+  "Number of seconds Emacs must remain idle before cleanup and autosaving.
+If nil, disable idle cleanup and autosaving.")
 
 (defvar lightemacs-recentf-quiet lightemacs-reduce-messages
   "Non-nil means suppress messages during recentf cleanup and save operations.")
@@ -45,6 +46,28 @@
              recentf-save-list)
 
   :preface
+  (defun lightemacs-recentf--cancel-auto-save-timer ()
+    "Cancel the active idle timer for Recentf cleanup and saving."
+    (when (timerp lightemacs-recentf--auto-save-timer)
+      (cancel-timer lightemacs-recentf--auto-save-timer))
+
+    (setq lightemacs-recentf--auto-save-timer nil))
+
+  (defun lightemacs-recentf--setup-auto-save-timer ()
+    "Set up or cancel the idle timer for Recentf cleanup and saving.
+When `recentf-mode' is enabled and
+`lightemacs-recentf-cleanup-and-save-idle-interval' is non-nil, start a
+repeating idle timer. Otherwise, cancel the active timer."
+    (lightemacs-recentf--cancel-auto-save-timer)
+
+    (when (and (bound-and-true-p recentf-mode)
+               lightemacs-recentf-cleanup-and-save-idle-interval)
+      (setq lightemacs-recentf--auto-save-timer
+            (run-with-idle-timer
+             lightemacs-recentf-cleanup-and-save-idle-interval
+             lightemacs-recentf-cleanup-and-save-idle-interval
+             #'lightemacs-recentf--cleanup-and-save))))
+
   (defun lightemacs-recentf--cleanup ()
     "Run `recentf-cleanup' if `recentf-mode' is enabled."
     (when (and (fboundp 'recentf-cleanup)
@@ -89,19 +112,13 @@
     (remove-hook 'kill-emacs-hook 'recentf-save-list)
     (add-hook 'kill-emacs-hook #'lightemacs-recentf--cleanup-and-save)
 
-    ;; Timer
-    (when (timerp lightemacs-recentf--auto-save-timer)
-      (cancel-timer lightemacs-recentf--auto-save-timer))
-    (setq lightemacs-recentf--auto-save-timer
-          (run-with-timer lightemacs-recentf-cleanup-and-auto-save-interval
-                          lightemacs-recentf-cleanup-and-auto-save-interval
-                          #'lightemacs-recentf--cleanup-and-save)))
+    ;; Set up the idle timer if Recentf was already enabled.
+    (when (and (bound-and-true-p recentf-mode)
+               (not (timerp lightemacs-recentf--auto-save-timer)))
+      (lightemacs-recentf--setup-auto-save-timer)))
 
   (defun lightemacs-recentf--disable ()
-    "Disable `recentf' and cancel the auto-save timer."
-    (when (timerp lightemacs-recentf--auto-save-timer)
-      (cancel-timer lightemacs-recentf--auto-save-timer)
-      (setq lightemacs-recentf--auto-save-timer nil))
+    "Disable `recentf' and cancel the idle timer."
     (recentf-mode -1))
 
   :init
@@ -118,6 +135,10 @@
                      "git-rebase-todo\\'"
                      "COMMIT_EDITMSG\\'")
     recentf-auto-cleanup 'never)  ; Managed by this module
+
+  ;; Update the idle timer when `recentf-mode' is enabled or disabled.
+  (add-hook 'recentf-mode-hook
+            #'lightemacs-recentf--setup-auto-save-timer)
 
   ;; Enable
   (add-hook 'lightemacs-on-first-buffer-hook #'lightemacs-recentf--enable))
