@@ -65,7 +65,7 @@ repeating idle timer. Otherwise, cancel the active timer."
       (setq lightemacs-recentf--auto-save-timer
             (run-with-idle-timer
              lightemacs-recentf-cleanup-and-save-idle-interval
-             lightemacs-recentf-cleanup-and-save-idle-interval
+             t
              #'lightemacs-recentf--cleanup-and-save))))
 
   (defun lightemacs-recentf--cleanup ()

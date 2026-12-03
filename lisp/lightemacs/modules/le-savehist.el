@@ -49,7 +49,7 @@ Otherwise, cancel the active timer."
       (setq lightemacs--savehist-idle-timer
             (run-with-idle-timer
              lightemacs-savehist-autosave-idle-interval
-             lightemacs-savehist-autosave-idle-interval
+             t
              #'savehist-autosave))))
 
   :init
