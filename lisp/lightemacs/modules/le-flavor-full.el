@@ -55,6 +55,9 @@
    ;; across sessions.
    le-persist-text-scale
 
+   le-yasnippet
+   le-yasnippet-snippets
+
    ;; Misc
    le-helpful
    le-avy

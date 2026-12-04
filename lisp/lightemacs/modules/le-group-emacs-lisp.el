@@ -24,15 +24,7 @@
    ;; consistently indented. It automatically reindents after every
    ;; modification, providing greater reliability than `electric-indent-mode'.
    ;; le-group-emacs-lisp
-   le-aggressive-indent
-
-   ;; `easy-escape-minor-mode' improves the readability of Emacs Lisp regular
-   ;; expressions through syntax highlighting and character composition.
-   ;; Specifically, it hides double backslashes before regexp special characters
-   ;; '()|', renders other doubled backslashes as single ones, and highlights
-   ;; them with a distinct face. These transformations affect only the visual
-   ;; presentation; the underlying buffer text remains unchanged.
-   le-easy-escape))
+   le-aggressive-indent))
 
 (provide 'le-group-emacs-lisp)
 

@@ -110,13 +110,10 @@
    le-dtrt-indent
 
    ;; Development
-   le-yasnippet
-   le-yasnippet-snippets
    le-flymake
 
    ;; Development: Elisp
-   ;; le-group-emacs-lisp includes:
-   ;;   le-highlight-defined le-aggressive-indent le-easy-escape
+   ;; le-group-emacs-lisp includes: le-highlight-defined le-aggressive-indent
    le-group-emacs-lisp
 
    le-which-key))
