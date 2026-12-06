@@ -51,17 +51,16 @@ loaded only when needed, enabling exceptionally fast, deferred startup.")
 (defvar lightemacs-reduce-messages nil
   "When non-nil, reduce the verbosity of various Emacs packages.")
 
-(defvar lightemacs-ellipsis " ▼"
+(defvar lightemacs-ellipsis " \u25bc"
   "String used to indicate folded sections.
 
 This string indicate folded sections in Org-mode, Outline-mode, treesit-fold...
 
 It appears at the end of a heading or section that has been collapsed. It
 provides a visual cue that more content is hidden. You can customize this
-variable to use a different character or string (such as '...', '▶', or similar
-Unicode symbols) to match your visual preference or theme. This variable is
-buffer-local in Org-mode and Outline-mode, affecting only the
-display of folded text.")
+variable to use a different character or string to match your visual preference
+or theme. This variable is buffer-local in Org-mode and Outline-mode, affecting
+only the display of folded text.")
 
 (defvar lightemacs-cycle t
   "If non-nil, enables cycling through candidates in supported plugins.
@@ -625,9 +624,8 @@ MODULE-NAME is the module symbol, such as `flycheck'.
 MODE-FUNC is the function symbol, such as `flycheck-mode'.
 TARGET-HOOKS is a form evaluating to a hook symbol or a list of hooks.
 
-Declare `lightemacs-MODULE-NAME-target-hooks' unless it is already
-globally special.  On each call, set its value to TARGET-HOOKS and
-register MODE-FUNC on each specified hook."
+Declare `lightemacs-MODULE-NAME-target-hooks' with default TARGET-HOOKS,
+and register MODE-FUNC on each hook in that list."
   (declare (indent 1) (debug (symbolp symbolp form)))
   (let ((target-var (intern (format "lightemacs-%s-target-hooks" module-name)))
         (docstring (format "List of hooks where `%s' is enabled." mode-func)))
@@ -690,24 +688,6 @@ If `lightemacs-NAME-inhibit-defaults' is non-nil, skip BODY."
   (dolist (feature-symbol modules)
     (lightemacs-verbose-message "Load module: %s" feature-symbol)
     (require feature-symbol)))
-
-;; TODO Remove
-;; (defun lightemacs-module-load (modules)
-;;   "Load the features in MODULES in order.
-;; Search the bundled module directory before the local module directory.
-;; Propagate any error raised while loading a module."
-;;   (let ((priority-path (cons lightemacs-builtin-modules-directory
-;;                              (cons lightemacs-local-modules-directory
-;;                                    load-path))))
-;;     (dolist (feature-symbol modules)
-;;       (lightemacs-verbose-message "Load module: %s" feature-symbol)
-;;       (unless (featurep feature-symbol)
-;;         (let ((filename (locate-library (symbol-name feature-symbol)
-;;                                         nil priority-path)))
-;;           (unless filename
-;;             (error "Cannot find module '%s'" feature-symbol))
-;;           (require feature-symbol
-;;                    (lightemacs--remove-el-file-suffix filename)))))))
 
 ;;; Core CLI tools
 
