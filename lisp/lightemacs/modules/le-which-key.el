@@ -94,7 +94,7 @@
     ;; Prefix string indicating the start of a key sequence. Visually
     ;; distinguishes prefix keys. Extra characters may slightly increase clutter.
     ;; which-key-prefix-prefix "+"
-    ;; which-key-prefix-prefix (if (display-graphic-p) "… " "... ")
+    ;; which-key-prefix-prefix (if (display-graphic-p) "... " "... ")
     )
 
   :config

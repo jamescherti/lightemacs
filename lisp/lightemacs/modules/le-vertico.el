@@ -52,7 +52,7 @@
       (if (and lightemacs-vertico-current-arrow
                (not (bound-and-true-p vertico-flat-mode)))
           (if (= vertico--index index)
-              (concat #("► " 0 2 (face vertico-current)) formatted-cand)
+              (concat #("\u25ba " 0 2 (face vertico-current)) formatted-cand)
             (concat #("_ " 0 1 (display " ")) formatted-cand))
         formatted-cand)))
 

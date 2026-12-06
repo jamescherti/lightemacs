@@ -209,7 +209,7 @@ an `unwind-protect', so it happens even if a hook function signals an error."
                ;; non-interactively in batch mode, it cannot prompt you for a
                ;; resolution and immediately throws a lock conflict error.
                ;;
-               ;; The following fixes: ■ Warning (native-compiler): Error:
+               ;; The following fixes: Warning (native-compiler): Error:
                ;; file-locked
                ;; ("~/.emacs.d/var/straight/build/straight/straight-autoloads.el"
                ;; "user@myhost (pid 111111)" "Cannot resolve lock conflict in

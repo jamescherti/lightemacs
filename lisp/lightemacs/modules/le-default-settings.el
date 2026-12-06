@@ -61,7 +61,7 @@
       next-error-verbose (not lightemacs-reduce-messages)
       warning-minimum-level (if init-file-debug :warning :error))
 
-;; Alternative: (setq-default display-fill-column-indicator-character ?┊)
+;; Alternative: (setq-default display-fill-column-indicator-character ?\u250a)
 (setq-default display-fill-column-indicator-character ?\N{U+2502})
 
 ;; By default, Emacs stores authinfo credentials as plain text in the home
