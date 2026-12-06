@@ -92,6 +92,7 @@
     'html-mode-hook)
    (unless lightemacs-code-folding-enable-treesit-fold
      (list
+      'php-ts-mode-hook
       'bash-ts-mode-hook))))
 
 ;; Declare this after `lightemacs-module-hooks' to ensure defvar contains the
