@@ -44,16 +44,18 @@ Start Emacs and wait for the initial package installation to complete. Open your
 (setq lightemacs-theme-name 'modus-vivendi)
 (setq lightemacs-theme-default-font "DejaVu Sans Mono")
 
+;; le-flavor-dev: Complete development and writing environment with modern
+;; completion, search, formatting, Flymake, snippets, and more.
 (setq lightemacs-modules '(le-flavor-dev
 
-                           ;; Uncomment le-group-evil to configure Vim Keybindings (evil + evil-collection)
+                           ;; Uncomment `le-group-evil' to configure Vim Keybindings (evil + evil-collection)
                            ;; le-group-evil
                            ))
 
 ;;; config.el ends here
 ```
 
-You can customize Emacs by adding ready-to-use modules to the `lightemacs-modules` list (see below). Lightemacs ships with over 100 built-in modules in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory.
+You can customize Emacs by adding ready-to-use modules to the `lightemacs-modules` list (see below). Lightemacs ships with **over 100 built-in Lightemacs modules** in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory.
 
 ## Features:
 
