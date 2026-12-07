@@ -446,7 +446,7 @@ Next, register the module in your `~/.emacs.d/lisp/local/config.el` file by appe
 - [le-flavor-core](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-core.el): A minimal setup that includes the default theme and font, improved default settings, and Dired. Always include *le-flavor-core* when creating your own flavor.
 - [le-flavor-base](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-base.el): Everyday essentials built on `le-flavor-core`, adding minibuffer history, automatic delimiter pairing, which-key, and a recent-files list.
 - [le-flavor-dev](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev.el): A complete setup for software development and prose writing, including a modern completion and search stack, code formatting, Flymake, snippets, code folding, and dedicated major modes.
-- [le-flavor-full](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-full.el): The most comprehensive setup. Everything in `le-flavor-dev`, plus prescient-ranked completion, Git tooling (Magit and diff-hl), compile-angel, and other productivity extras.
+- [le-flavor-dev-plus](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev-plus.el): The most comprehensive setup. Everything in `le-flavor-dev`, plus prescient-ranked completion, Git tooling (Magit and diff-hl), compile-angel, and other productivity extras.
 
 ## Modules that are part of le-flavor-core
 

@@ -1,4 +1,4 @@
-;;; le-flavor-full.el --- Lightemacs flavor: full -*- lexical-binding: t -*-
+;;; le-flavor-dev-plus.el --- Lightemacs flavor: dev-plus -*- lexical-binding: t -*-
 
 ;; Author: James Cherti <https://www.jamescherti.com/contact/>
 ;; URL: https://github.com/jamescherti/lightemacs
@@ -67,6 +67,6 @@
 
 ;;; Provide
 
-(provide 'le-flavor-full)
+(provide 'le-flavor-dev-plus)
 
-;;; le-flavor-full.el ends here
+;;; le-flavor-dev-plus.el ends here
