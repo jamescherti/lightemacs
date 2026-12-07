@@ -615,6 +615,7 @@ When nil, do not configure the fringe.")
   "Set the fringe width based on FRAME."
   (when lightemacs-fringe-width
     (with-selected-frame (or frame (selected-frame))
+      (require 'fringe)
       (fringe-mode (if (eq lightemacs-fringe-width 'auto)
                        (frame-char-width)
                      lightemacs-fringe-width)))))
