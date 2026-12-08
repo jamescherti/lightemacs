@@ -12,7 +12,7 @@
 ;; Configure Emacs code folding.
 ;;
 ;; This configuration is similar to:
-;; https://www.jamescherti.com/emacs-the-definitive-guide-to-code-folding/
+;; https://www.jamescherti.com/emacs-the-definitive-guide-to-code-folding
 
 ;;; Code:
 
@@ -22,7 +22,7 @@
 
 ;;; Variables
 
-(defvar lightemacs-code-folding-enable-treesit-fold t)
+(defvar lightemacs-code-folding-enable-treesit-fold nil)
 
 ;;;  Outline indent
 
