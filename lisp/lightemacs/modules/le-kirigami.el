@@ -79,6 +79,26 @@
     kirigami-mode
     nil))
 
+;;; Open fold at point
+
+;;; TODO add to Kirigami mode
+
+(defvar lightemacs-kirigami-open-fold-after-replace t
+  "Whether to open folds after a replace operation.")
+
+(defun lightemacs-kirigami--open-fold-at-point ()
+  "Open the fold at point.
+When the `kirigami' package is configured, delegate to `kirigami-open-fold'."
+  (when (and lightemacs-kirigami-open-fold-after-replace
+             (require 'kirigami nil t)
+             (fboundp 'kirigami-open-fold))
+    (let ((inhibit-message t))
+      (ignore-errors
+        (kirigami-open-folds)))))
+
+(when lightemacs-kirigami-open-fold-after-replace
+  (add-hook 'replace-update-post-hook #'lightemacs-kirigami--open-fold-at-point))
+
 (provide 'le-kirigami)
 
 ;;; le-kirigami.el ends here
