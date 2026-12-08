@@ -22,7 +22,7 @@
 
 ;;; Variables
 
-(defvar lightemacs-code-folding-enable-treesit-fold nil)
+(defvar lightemacs-code-folding-enable-treesit-fold t)
 
 ;;;  Outline indent
 
