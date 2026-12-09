@@ -42,6 +42,15 @@ Lightemacs provides a range of modules that can be selectively enabled or
 disabled according to your preferences, with all modules ensuring packages are
 loaded only when needed, enabling exceptionally fast, deferred startup.")
 
+(defvar lightemacs-core-modules '(le-flavor-base)
+  "Core modules that are always loaded to initialize Lightemacs.
+
+These modules provide essential configuration, such as default settings and the
+theme. They are always loaded before `lightemacs-modules'.
+
+Leave this variable unchanged unless you understand how the core modules affect
+Lightemacs initialization.")
+
 (defvar lightemacs-verbose nil
   "Enable displaying verbose messages.")
 
