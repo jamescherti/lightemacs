@@ -45,7 +45,13 @@
     ;; Language strings must have be trimmed of whitespace and not
     ;; contain any curly braces. They may be of arbitrary
     ;; capitalization, though.
-    markdown-gfm-additional-languages '("sh")))
+    markdown-gfm-additional-languages '("sh"))
+
+  (with-eval-after-load 'org-src
+    ;; TODO add this to markdown-ts-mode as well
+    (if (boundp 'org-src-lang-modes)
+        (add-to-list 'org-src-lang-modes '("md" . markdown))
+      (error "Undefined: org-src-lang-modes"))))
 
 (provide 'le-markdown-mode)
 
