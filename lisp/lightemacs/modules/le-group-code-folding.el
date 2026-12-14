@@ -92,6 +92,7 @@
     'html-mode-hook)
    (unless lightemacs-code-folding-enable-treesit-fold
      (list
+      'json-ts-mode-hook
       'php-ts-mode-hook
       'bash-ts-mode-hook))))
 
