@@ -32,7 +32,7 @@
       text-mode-hook
       conf-mode-hook
       embark-collect-mode-hook
-      diff-mode
+      diff-mode-hook
       ibuffer-mode-hook
       grep-mode-hook
       helpful-mode-hook

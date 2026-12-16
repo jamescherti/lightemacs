@@ -77,7 +77,9 @@ Set to nil to ignore window size and position during session restoration.")
     easysession-mode-line-misc-info t
     ;; Non-nil: `easysession-setup' loads the session automatically.
     ;; Nil: session is not loaded automatically; the user can load it manually.
-    easysession-setup-load-session t
+    easysession-setup-load-session lightemacs-easysession-load-session-on-startup
+    ;; Non-nil: the automatic startup load restores window geometry.
+    easysession-setup-load-session-including-geometry lightemacs-easysession-restore-geometry-on-startup
     ;; Priority depth used when `easysession-setup' adds `easysession' hooks.
     ;; 102 ensures that the session is loaded after all other packages.
     easysession-setup-add-hook-depth 102)

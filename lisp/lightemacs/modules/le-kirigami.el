@@ -87,8 +87,9 @@
   "Whether to open folds after a replace operation.")
 
 (defun lightemacs-kirigami--open-fold-at-point ()
-  "Open the fold at point.
-When the `kirigami' package is configured, delegate to `kirigami-open-fold'."
+  "Open all folds in the current buffer.
+Replaced text can end up inside collapsed folds, so all folds are opened to
+make the replacements visible.  Requires the `kirigami' package."
   (when (and lightemacs-kirigami-open-fold-after-replace
              (require 'kirigami nil t)
              (fboundp 'kirigami-open-fold))
