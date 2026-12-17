@@ -186,11 +186,14 @@ an `unwind-protect', so it happens even if a hook function signals an error."
            ((eq lightemacs-package-manager 'elpaca)
             `(progn
                (unless (fboundp 'elpaca)
-                 (let ((lightemacs--no-package-manager-bootstrap t))
-                   (load (expand-file-name "le-core-pm-elpaca.el"
-                                           ',lightemacs-builtin-lisp-directory)
-                         nil
-                         'nomessage)))))
+                 ;; `setq', not `let': le-core-pm-elpaca.el consults this
+                 ;; variable with `bound-and-true-p' from another file loaded
+                 ;; via `load', where a lexical `let' binding is invisible.
+                 (setq lightemacs--no-package-manager-bootstrap t)
+                 (load (expand-file-name "le-core-pm-elpaca.el"
+                                         ',lightemacs-builtin-lisp-directory)
+                       nil
+                       'nomessage))))
 
            ((eq lightemacs-package-manager 'straight)
             `(progn
@@ -231,11 +234,14 @@ an `unwind-protect', so it happens even if a hook function signals an error."
                  (setq straight-disable-native-compile t)
 
                  (setq straight-check-for-modifications nil)
-                 (let ((lightemacs--no-package-manager-bootstrap t))
-                   (load (expand-file-name "le-core-pm-straight.el"
-                                           ',lightemacs-builtin-lisp-directory)
-                         nil
-                         'nomessage))))))))
+                 ;; `setq', not `let': le-core-pm-straight.el consults this
+                 ;; variable with `bound-and-true-p' from another file loaded
+                 ;; via `load', where a lexical `let' binding is invisible.
+                 (setq lightemacs--no-package-manager-bootstrap t)
+                 (load (expand-file-name "le-core-pm-straight.el"
+                                         ',lightemacs-builtin-lisp-directory)
+                       nil
+                       'nomessage)))))))
 
 ;;; Load modules
 
