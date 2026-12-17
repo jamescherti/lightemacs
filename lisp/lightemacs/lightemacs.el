@@ -333,6 +333,16 @@ If optional second arg NO-ERROR is non-nil, report no error if FILE doesn't
 (put 'lightemacs-on-first-file-hook 'permanent-local t)
 (put 'lightemacs-on-first-buffer-hook 'permanent-local t)
 
+(defvar lightemacs-startup-hooks
+  '(lightemacs-after-modules-hook
+    lightemacs-after-init-hook
+    lightemacs-emacs-startup-hook
+    lightemacs-on-first-buffer-hook
+    lightemacs-on-first-input-hook)
+  "Hooks that fire exactly once during or shortly after startup.
+A module loaded at runtime (after init) is never seen by these hooks, so
+functions targeting them are enabled immediately instead of being added.")
+
 (defun lightemacs--on-run-first-input-hook (&rest _)
   "Run `lightemacs-on-first-input-hook' once upon the first user input."
   (when after-init-time
@@ -616,14 +626,32 @@ MODE-FUNC is the function symbol, such as `flycheck-mode'.
 TARGET-HOOKS is a form evaluating to a hook symbol or a list of hooks.
 
 Declare `lightemacs-MODULE-NAME-target-hooks' with default TARGET-HOOKS,
-and register MODE-FUNC on each hook in that list."
+and register MODE-FUNC on each hook in that list.
+
+When this runs after init (after-init-time is non-nil), hooks from
+`lightemacs-startup-hooks' can no longer fire, so MODE-FUNC is called
+directly for those hooks instead of being added to them."
   (declare (indent 1) (debug (symbolp symbolp form)))
   (let ((target-var (intern (format "lightemacs-%s-target-hooks" module-name)))
         (docstring (format "List of hooks where `%s' is enabled." mode-func)))
     `(progn
        (defvar ,target-var ,target-hooks ,docstring)
        (dolist (target-hook (ensure-list ,target-var))
-         (add-hook target-hook #',mode-func)))))
+         (if (and after-init-time
+                  (memq target-hook lightemacs-startup-hooks))
+             (progn
+               (lightemacs-debug-message
+                 "Startup hook already ran: calling %s directly"
+                 ',mode-func)
+               ;; Pass 1 when MODE-FUNC accepts an argument (minor-mode
+               ;; commands) to enable unconditionally; a bare call would
+               ;; toggle.  This mirrors how `run-hooks' passes the hook
+               ;; symbol to hook functions that accept arguments.
+               (let ((fn #',mode-func))
+                 (if (help-function-arglist fn t)
+                     (funcall fn 1)
+                   (funcall fn))))
+           (add-hook target-hook #',mode-func))))))
 
 (defmacro lightemacs-module-bind (module &rest body)
   "Evaluate BODY to install key bindings for MODULE.
