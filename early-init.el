@@ -30,8 +30,9 @@
 ;;    directories so that generated files stay out of the way:
 ;;
 ;;    - lisp/lightemacs/  builtin Lisp code and modules
-;;    - lisp/             user Lisp code (your config.el lives here)
+;;    - lisp/             user Lisp code
 ;;    - lisp/local/       local packages and user modules
+;;                        (your config.el lives here)
 ;;    - var/              caches, package downloads (elpa/), custom.el,
 ;;                        themes, and other generated files
 ;;
@@ -173,15 +174,25 @@
                                      minimal-emacs-user-directory)))
       (if (fboundp 'lightemacs-byte-and-native-compile)
           (progn
-            ;; config.el is user-created flow) and is legitimately absent on a
+            ;; config.el is user-created and is legitimately absent on a
             ;; fresh install, so skip it instead of crashing startup.
             (load config-file t (not (bound-and-true-p init-file-debug)))
+
+            ;; Register after loading config.el: users must be able to
+            ;; disable compilation (e.g. set
+            ;; `lightemacs-byte-and-native-compile-after-load' to nil) from
+            ;; within config.el before anything this file compiles.
             (if (fboundp 'lightemacs-byte-and-native-compile)
                 (add-hook 'after-load-functions #'lightemacs-byte-and-native-compile)
               (error "Undefined: `lightemacs-byte-and-native-compile'"))
 
             (when lightemacs-byte-and-native-compile-after-load
-              (lightemacs-byte-and-native-compile config-file)
+              ;; Compile config.el explicitly: it was loaded before
+              ;; `after-load-functions' was registered.  config-file has no
+              ;; extension and the compilation check requires ".el", so pass
+              ;; the source name; skip it when it does not exist.
+              (when (file-regular-p (concat config-file ".el"))
+                (lightemacs-byte-and-native-compile (concat config-file ".el")))
 
               (let ((early-init-file (expand-file-name "early-init.el"
                                                        lightemacs-user-directory))
