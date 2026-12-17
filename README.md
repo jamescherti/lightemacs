@@ -45,7 +45,8 @@ Start Emacs and wait for the initial package installation to complete. Open your
 (setq lightemacs-theme-default-font "DejaVu Sans Mono")
 
 ;; le-flavor-dev: Complete development and writing environment with modern
-;; completion, search, formatting, Flymake, snippets, and more.
+;; completion, search, formatting, Flymake, snippets, and more. See:
+;; https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev.el
 (setq lightemacs-modules '(le-flavor-dev
 
                            ;; Uncomment `le-group-evil' to configure Vim Keybindings (evil + evil-collection)
@@ -70,11 +71,6 @@ You can customize Emacs by adding ready-to-use modules to the `lightemacs-module
 ![](https://www.jamescherti.com/misc/screenshot-minimal-emacs-2.png)
 
 Lightemacs is built directly on [minimal-emacs.d](https://github.com/jamescherti/minimal-emacs.d), inheriting its fast startup and highly optimized defaults. While minimal-emacs.d offers a bare foundation that requires manual setup, Lightemacs works out of the box. It automatically enables modern features like advanced completion, persistent undo, and performance optimizations, all while retaining full compatibility with minimal-emacs.d's configuration structure.
-
-## Requirements
-
-- Emacs >= 29.1
-- Git
 
 ## Install Lightemacs
 
