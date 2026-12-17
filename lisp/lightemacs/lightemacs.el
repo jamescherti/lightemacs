@@ -727,6 +727,11 @@ waiting for hooks that can no longer fire."
   (when (called-interactively-p 'interactive)
     (message "Loaded Lightemacs module: %s" (car modules))))
 
+;; Backward compatibility: `lightemacs-module-load' was merged into
+;; `lightemacs-load-module', which accepts the same MODULES list.
+(define-obsolete-function-alias 'lightemacs-module-load
+  'lightemacs-load-module "0.9.9")
+
 (defun lightemacs--module-candidates ()
   "Return the list of unloaded module symbols in the module directories.
 Scan `lightemacs-builtin-modules-directory' and
