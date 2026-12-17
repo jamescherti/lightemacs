@@ -20,6 +20,9 @@
    le-compile-angel
 
    le-gcmh ; The Garbage Collector Magic Hack
+
+   le-which-key
+
    le-corfu-popupinfo
    le-nerd-icons-corfu
 

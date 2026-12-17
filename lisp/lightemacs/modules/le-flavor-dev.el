@@ -114,9 +114,7 @@
 
    ;; Development: Elisp
    ;; le-group-emacs-lisp includes: le-highlight-defined le-aggressive-indent
-   le-group-emacs-lisp
-
-   le-which-key))
+   le-group-emacs-lisp))
 
 ;;; Provide
 
