@@ -708,6 +708,41 @@ If `lightemacs-NAME-inhibit-defaults' is non-nil, skip BODY."
     (lightemacs-verbose-message "Load module: %s" feature-symbol)
     (require feature-symbol)))
 
+(defun lightemacs--module-candidates ()
+  "Return the list of unloaded module symbols in the module directories.
+Scan `lightemacs-builtin-modules-directory' and
+`lightemacs-local-modules-directory' for .el files whose feature has
+not been provided yet."
+  (let (candidates)
+    (dolist (directory (list lightemacs-builtin-modules-directory
+                             lightemacs-local-modules-directory))
+      (when (file-directory-p directory)
+        (dolist (file (directory-files directory nil "\\.el\\'"))
+          (let ((feature (intern (file-name-sans-extension file))))
+            (unless (or (featurep feature)
+                        (memq feature candidates))
+              (push feature candidates))))))
+    (nreverse candidates)))
+
+(defun lightemacs-load-module (module)
+  "Interactively select a Lightemacs module and load it.
+
+Offer completion over the unloaded modules found in
+`lightemacs-builtin-modules-directory' and
+`lightemacs-local-modules-directory', then load MODULE with require.
+
+Modules loaded after init take effect immediately: startup hooks in
+`lightemacs-startup-hooks' have already run, so the macro
+lightemacs-module-hooks calls mode functions directly instead of
+waiting for hooks that can no longer fire."
+  (interactive
+   (let ((candidates (lightemacs--module-candidates)))
+     (unless candidates
+       (user-error "No unloaded modules found"))
+     (list (intern (completing-read "Load module: " candidates nil t)))))
+  (lightemacs-module-load (list module))
+  (message "Loaded Lightemacs module: %s" module))
+
 ;;; Core CLI tools
 
 (defvar lightemacs--ripgrep-executable nil)

@@ -400,6 +400,32 @@ This `~/.emacs.d/lisp/local/config.el` configuration is based on [le-flavor-base
 ;;; config.el ends here
 ```
 
+## Modules
+
+Lightemacs is assembled from *modules*: self-contained Emacs Lisp files that configure a package or a related set of features (for example, `le-evil.el` configures Evil). Modules live in one of these directories:
+
+- `~/.emacs.d/lisp/lightemacs/modules/`: modules bundled with Lightemacs.
+- `~/.emacs.d/lisp/local/modules/`: your personal modules.
+
+Both directories are added to the `load-path`, and modules are loaded in order from the `lightemacs-modules` list, which you set in `~/.emacs.d/lisp/local/config.el`. `init.el` loads them at the end of initialization with `lightemacs-module-load`.
+
+### Loading modules before and after init
+
+A module usually does not enable its minor modes when the file is loaded. Instead, it registers the mode functions on target hooks (with `lightemacs-module-hooks`), such as `lightemacs-after-init-hook`, `lightemacs-emacs-startup-hook`, `lightemacs-on-first-buffer-hook`, or `lightemacs-on-first-input-hook`. These startup hooks run exactly once, shortly after initialization.
+
+This makes the loading time matter:
+
+- **Before or during init** (the normal case): the modes are enabled when the target hooks run.
+- **After init** (e.g., a module installed at runtime): the startup hooks have already run and will never fire again. To avoid dead modules, `lightemacs-module-hooks` detects this case and enables the modes immediately instead of adding them to hooks that can no longer run.
+
+This is what makes it possible to load a module on the fly in a running Emacs session, without restarting:
+
+```
+M-x lightemacs-load-module
+```
+
+This command lists all modules that are available (not loaded yet) in both module directories, lets you choose one interactively, and loads it. Its modes take effect right away. To make a module permanent, add its name to the `lightemacs-modules` list in `~/.emacs.d/lisp/local/config.el`.
+
 ## Your own module
 
 You can define your own modules to extend the configuration. For instance, create a new file named `~/.emacs.d/lisp/local/modules/my-first-module.el`:
@@ -845,6 +871,7 @@ To enable cycling (default: enabled), add the following to your `~/.emacs.d/lisp
 
 ### Useful functions and macros
 
+- `lightemacs-load-module` (interactive): List the modules that are available (not loaded yet) in the Lightemacs module directories, choose one interactively, and load it. When run after init, the module's modes are enabled immediately (see [Loading modules before and after init](#loading-modules-before-and-after-init)).
 - `lightemacs-save-window-scroll` (macro): Execute BODY while preserving the `window-hscroll` and `window-vscroll`.
 - `lightemacs-save-window-start` (macro): Execute BODY while preserving and restoring `window-start` relative to the lines above the cursor. This macro saves the first visible line in the selected window. After BODY executes, the window is restored so that the same lines remain visible above the cursor, maintaining the relative vertical position of the cursor within the window. To also restore the mark, this macro can be combined with `save-mark-and-excursion`. For preservation of horizontal scroll only (hscroll), consider using the `lightemacs-save-window-hscroll` macro.
 
