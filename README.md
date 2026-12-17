@@ -44,9 +44,12 @@ Start Emacs and wait for the initial package installation to complete. Open your
 (setq lightemacs-theme-name 'modus-vivendi)
 (setq lightemacs-theme-default-font "DejaVu Sans Mono")
 
-;; le-flavor-dev: Complete development and writing environment with modern
-;; completion, search, formatting, Flymake, snippets, and more. See:
+;; le-flavor-dev: A development and writing environment that includes
+;; completion, search, formatting, Flymake, snippets, and more:
 ;; https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev.el
+;;
+;; All built-in Lightemacs modules are available here:
+;; https://github.com/jamescherti/lightemacs/tree/main/lisp/lightemacs/modules/
 (setq lightemacs-modules '(le-flavor-dev
 
                            ;; Uncomment `le-group-evil' to configure Vim Keybindings (evil + evil-collection)
