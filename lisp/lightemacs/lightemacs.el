@@ -714,7 +714,7 @@ completion among the unloaded modules found in
 
 Modules loaded after init take effect immediately: startup hooks in
 `lightemacs-startup-hooks' have already run, so the macro
-lightemacs-module-hooks calls mode functions directly instead of
+`lightemacs-module-hooks' calls mode functions directly instead of
 waiting for hooks that can no longer fire."
   (interactive
    (let ((candidates (lightemacs--module-candidates)))
