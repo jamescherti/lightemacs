@@ -81,14 +81,16 @@ Lightemacs is built directly on [minimal-emacs.d](https://github.com/jamescherti
 - **Important:** Ensure that the `~/.emacs` and `~/.emacs.el` files do not exist. These files cause Emacs to ignore `~/.emacs.d/init.el`. ([more information](https://www.gnu.org/software/emacs/manual/html_node/emacs/Find-Init.html#Find-Init)).
 - **Debug:** If a package or any other functionality is not working as expected, start Emacs with `emacs --debug-init` to enable debug mode and obtain the backtrace.
 
-### Install Lightemacs into ~/.emacs.d
+### Install method 1: Install Lightemacs into ~/.emacs.d (preferred)
 
 Execute the following command install this repository into `~/.emacs.d`:
 ```
 git clone --depth 1 https://github.com/jamescherti/lightemacs ~/.emacs.d
 ```
 
-### Alternative: Install Lightemacs into ~/.lightemacs.d
+Start Emacs and wait for the initial package installation to complete. Open your user configuration with `M-x lightemacs-edit-config` to start configuring Lightemacs.
+
+### Install method 2: Install Lightemacs into ~/.lightemacs.d
 
 To install *Lightemacs* in a non-default directory, use the `--init-directory` Emacs option to specify your desired configuration path. For example, to install *Lightemacs* in `~/.lightemacs.d/`, follow these steps:
 
@@ -103,6 +105,8 @@ Step 2: Start Emacs with the new configuration directory:
 ```
 emacs --init-directory ~/.lightemacs.d
 ```
+
+Open your user configuration with `M-x lightemacs-edit-config` to start configuring Lightemacs.
 
 ## Update Lightemacs
 
