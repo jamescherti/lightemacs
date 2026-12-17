@@ -40,7 +40,7 @@
   :demand t
   :commands corfu-prescient-mode
   :init
-  (lightemacs-module-setq-maybe corfu-prescient
+  (lightemacs-module-setq corfu-prescient
     corfu-prescient-enable-sorting t
     ;; Do not override `display-sort-function'
     corfu-prescient-override-sorting nil

@@ -35,7 +35,7 @@
     gcmh-mode
     '(lightemacs-on-first-buffer-hook))
 
-  (lightemacs-module-setq-maybe gcmh
+  (lightemacs-module-setq gcmh
     gcmh-verbose init-file-debug
     gcmh-auto-idle-delay-factor 10
 

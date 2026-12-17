@@ -51,7 +51,7 @@ they explicitly opt out of the inhibition.")
   ;; corfu-map. This ensures that when the completion popup is visible,
   ;; pressing Enter selects the highlighted candidate instead of exiting the
   ;; minibuffer or inserting a literal newline.
-  (lightemacs-module-setq-maybe evil-collection
+  (lightemacs-module-setq evil-collection
     evil-collection-corfu-key-themes '(default magic-return))
 
   :config

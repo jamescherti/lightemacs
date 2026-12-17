@@ -21,7 +21,7 @@
 (use-package inhibit-mouse
   :commands inhibit-mouse-mode
   :init
-  (lightemacs-module-setq-maybe inhibit-mouse
+  (lightemacs-module-setq inhibit-mouse
     inhibit-mouse-adjust-show-help-function t
     inhibit-mouse-adjust-mouse-highlight t)
 

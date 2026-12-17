@@ -102,7 +102,7 @@ them. Ensures this runs only when `crm` is loaded and Consult is in use."
   ;; and hides the mode line of the window.
   (advice-add #'register-preview :override #'consult-register-window)
 
-  (lightemacs-module-setq-maybe consult
+  (lightemacs-module-setq consult
     register-preview-delay 0.5
     xref-show-xrefs-function #'consult-xref
     xref-show-definitions-function #'consult-xref

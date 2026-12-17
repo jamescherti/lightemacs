@@ -25,7 +25,7 @@
 (use-package ace-window
   :commands ace-window
   :init
-  (lightemacs-module-setq-maybe ace-window
+  (lightemacs-module-setq ace-window
     aw-background t
     aw-scope 'frame)
 

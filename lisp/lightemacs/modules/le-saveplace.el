@@ -63,7 +63,7 @@ Otherwise, the function executes normally."
       (apply fn args)))
 
   :init
-  (lightemacs-module-setq-maybe saveplace
+  (lightemacs-module-setq saveplace
     save-place-limit 500)
 
   (lightemacs-module-hooks saveplace

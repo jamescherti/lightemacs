@@ -639,7 +639,7 @@ If `lightemacs-MODULE-inhibit-keybindings' is non-nil, skip BODY."
        (unless (bound-and-true-p ,inhibit-var)
          ,@body))))
 
-(defmacro lightemacs-module-setq-maybe (name &rest args)
+(defmacro lightemacs-module-setq (name &rest args)
   "Apply the variable-value pairs in ARGS as defaults for module NAME.
 
 If `lightemacs-NAME-inhibit-defaults' is non-nil, skip all assignments

@@ -32,7 +32,7 @@
              flymake-goto-next-error
              flymake-goto-prev-error)
   :init
-  (lightemacs-module-setq-maybe flymake
+  (lightemacs-module-setq flymake
     flymake-wrap-around lightemacs-cycle)
 
   (lightemacs-module-hooks flymake

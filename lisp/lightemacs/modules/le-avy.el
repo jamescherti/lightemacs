@@ -32,7 +32,7 @@
              avy-next)
 
   :init
-  (lightemacs-module-setq-maybe avy
+  (lightemacs-module-setq avy
     ;; List of modes to ignore when searching for candidates.
     avy-ignored-modes '(image-mode doc-view-mode pdf-view-mode exwm-mode)
     ;; Determine the list of windows to consider in search of candidates.

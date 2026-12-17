@@ -47,7 +47,7 @@
     lightemacs-csv-mode--setup
     '(csv-mode-hook))
 
-  (lightemacs-module-setq-maybe csv-mode
+  (lightemacs-module-setq csv-mode
     csv-align-max-width 100
     csv-separators '("," "\t" ";" "|")))
 

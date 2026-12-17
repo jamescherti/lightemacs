@@ -26,7 +26,7 @@
              quick-sdcv-search-input)
 
   :init
-  (lightemacs-module-setq-maybe quick-sdcv
+  (lightemacs-module-setq quick-sdcv
     quick-sdcv-ellipsis lightemacs-ellipsis
     quick-sdcv-unique-buffers t))
 

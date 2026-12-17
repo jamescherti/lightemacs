@@ -41,7 +41,7 @@
     (keymap-global-set "C-c C-;" #'embark-export)
     (keymap-global-set "C-c C-l" #'embark-collect))
 
-  (lightemacs-module-setq-maybe embark
+  (lightemacs-module-setq embark
     ;; Replace the key help with a completing-read interface
     prefix-help-command #'embark-prefix-help-command
     embark-quit-after-action nil

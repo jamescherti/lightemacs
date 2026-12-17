@@ -31,7 +31,7 @@
              yas-expand-snippet)
   :functions yas-filtered-definition
   :init
-  (lightemacs-module-setq-maybe yasnippet
+  (lightemacs-module-setq yasnippet
     yas-verbosity 0
     yas-indent-line 'fixed
     yas-triggers-in-field nil  ; Snippet inside of snippets

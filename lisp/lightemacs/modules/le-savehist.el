@@ -55,7 +55,7 @@ Otherwise, cancel the active timer."
   :init
   ;; Use idle timer to prevent noticeable delays during save with large
   ;; histories.
-  (lightemacs-module-setq-maybe savehist
+  (lightemacs-module-setq savehist
     savehist-autosave-interval nil)
 
   (add-hook 'savehist-mode-hook #'lightemacs--savehist-setup-timer)

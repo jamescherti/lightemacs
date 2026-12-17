@@ -54,7 +54,7 @@ When non-nil, `lightemacs--lightemacs-process-buffers-optimize' runs in
              vterm-module-compile)
   :functions vterm--self-insert
   :init
-  (lightemacs-module-setq-maybe vterm
+  (lightemacs-module-setq vterm
     vterm-timer-delay 0.01
     vterm-kill-buffer-on-exit t
     ;; Set the amount of lines retained by `vterm'.

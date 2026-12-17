@@ -38,7 +38,7 @@
     (with-eval-after-load 'markdown-mode
       (define-key markdown-mode-map (kbd "C-c C-e") #'markdown-do)))
 
-  (lightemacs-module-setq-maybe markdown-mode
+  (lightemacs-module-setq markdown-mode
     markdown-fontify-code-blocks-natively t
 
     ;; Extra languages made available when inserting GFM code blocks.

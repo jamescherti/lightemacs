@@ -71,7 +71,7 @@ Set to nil to ignore window size and position during session restoration.")
     (keymap-global-set "C-c s R" #'easysession-reset)
     (keymap-global-set "C-c s d" #'easysession-delete))
 
-  (lightemacs-module-setq-maybe easysession
+  (lightemacs-module-setq easysession
     ;; Customizations
     ;; easysession-save-mode-lighter-show-session-name t
     easysession-mode-line-misc-info t

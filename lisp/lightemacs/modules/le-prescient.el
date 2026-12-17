@@ -38,7 +38,7 @@
   :init
   (add-hook 'lightemacs-after-init-hook #'prescient-persist-mode)
 
-  (lightemacs-module-setq-maybe prescient
+  (lightemacs-module-setq prescient
     ;; Other parameters: TODO
     ;; prescient-aggressive-file-save t
     ;; prescient-frequency-decay 0.997

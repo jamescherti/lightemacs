@@ -44,7 +44,7 @@
     (global-set-key [remap describe-symbol]   #'helpful-symbol)
     (global-set-key [remap describe-variable] #'helpful-variable))
 
-  (lightemacs-module-setq-maybe helpful
+  (lightemacs-module-setq helpful
     helpful-max-buffers 7)
 
   (add-hook 'emacs-lisp-mode-hook #'le-helpful--emacs-lisp-setup))

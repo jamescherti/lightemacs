@@ -111,7 +111,7 @@ open `default-directory'."
     (with-eval-after-load 'evil
       (define-key evil-normal-state-map (kbd "-") #'lightemacs-evil-find-parent-directory)))
 
-  (lightemacs-module-setq-maybe evil
+  (lightemacs-module-setq evil
     evil-search-wrap lightemacs-cycle
     ;; Enabling `evil-want-fine-undo' provides more granular tracking of text
     ;; changes. This allows you to revert small typos without losing an entire

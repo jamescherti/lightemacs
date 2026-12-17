@@ -28,7 +28,7 @@
              global-auto-revert-mode
              auto-revert-handler)
   :init
-  (lightemacs-module-setq-maybe autorevert
+  (lightemacs-module-setq autorevert
     auto-revert-interval 4
     auto-revert-use-notify t
     auto-revert-verbose (not lightemacs-reduce-messages))

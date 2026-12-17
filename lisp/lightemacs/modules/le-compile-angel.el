@@ -33,7 +33,7 @@
              compile-angel-on-save-mode)
 
   :init
-  (lightemacs-module-setq-maybe compile-angel
+  (lightemacs-module-setq compile-angel
     compile-angel-verbose init-file-debug
     compile-angel-debug init-file-debug)
 

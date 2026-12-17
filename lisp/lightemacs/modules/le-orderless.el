@@ -32,7 +32,7 @@
 (use-package orderless
   :demand t
   :init
-  (lightemacs-module-setq-maybe orderless
+  (lightemacs-module-setq orderless
     completion-pcm-leading-wildcard t
     completion-category-defaults nil)
   :config

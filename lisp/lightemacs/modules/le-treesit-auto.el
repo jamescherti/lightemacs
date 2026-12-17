@@ -36,7 +36,7 @@
     lightemacs-treesit-auto--setup
     '(lightemacs-after-init-hook))
 
-  (lightemacs-module-setq-maybe treesit-auto
+  (lightemacs-module-setq treesit-auto
     treesit-auto-install 'prompt)
 
   :preface

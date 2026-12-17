@@ -33,7 +33,7 @@
   (lightemacs-module-bind magit
     (keymap-global-set "C-x g" #'magit-status))
 
-  (lightemacs-module-setq-maybe magit
+  (lightemacs-module-setq magit
     magit-diff-refine-hunk t))
 
 (provide 'le-magit)

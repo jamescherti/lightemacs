@@ -39,7 +39,7 @@
   :demand t
   :commands vertico-prescient-mode
   :init
-  (lightemacs-module-setq-maybe vertico-prescient
+  (lightemacs-module-setq vertico-prescient
     vertico-prescient-enable-sorting t
     ;; Don't override `display-sort-function'
     vertico-prescient-override-sorting nil

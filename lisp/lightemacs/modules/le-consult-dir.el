@@ -84,7 +84,7 @@ customized."
   ;; The purpose of prepending paths with / when consult-dir-shadow-filenames
   ;; set to t is unclear.
   ;; Issue: https://github.com/karthink/consult-dir/issues/44
-  (lightemacs-module-setq-maybe consult-dir
+  (lightemacs-module-setq consult-dir
     consult-dir-shadow-filenames nil)
 
   (lightemacs-module-bind consult-dir

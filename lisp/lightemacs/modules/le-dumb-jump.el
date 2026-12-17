@@ -35,7 +35,7 @@
   (with-eval-after-load 'xref
     (add-hook 'xref-backend-functions #'dumb-jump-xref-activate 80))
 
-  (lightemacs-module-setq-maybe dumb-jump
+  (lightemacs-module-setq dumb-jump
     dumb-jump-quiet lightemacs-reduce-messages
     dumb-jump-aggressive nil
     ;; Number of seconds a rg/grep/find command can take before being warned to

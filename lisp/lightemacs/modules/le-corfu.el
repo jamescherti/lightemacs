@@ -33,7 +33,7 @@
                                   gud-mode
                                   ,@lightemacs-process-buffers-modes)
                              t))
-  (lightemacs-module-setq-maybe corfu
+  (lightemacs-module-setq corfu
     corfu-preselect 'directory
     corfu-auto nil ; Security and performance default
     corfu-auto-delay 0.24

@@ -39,7 +39,7 @@ When non-nil, `lightemacs--lightemacs-process-buffers-optimize' runs in
   :functions eat-self-input
 
   :init
-  (lightemacs-module-setq-maybe eat
+  (lightemacs-module-setq eat
     eat-maximum-latency 0.01
     eat-kill-buffer-on-exit t
     ;; Prevent Emacs from prompting "Buffer has a running process; kill it?"

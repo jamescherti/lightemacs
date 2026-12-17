@@ -30,7 +30,7 @@
 
   ;; (setq winner-ring-size 40)
   ;; (setq winner-dont-bind-my-keys t)
-  (lightemacs-module-setq-maybe winner
+  (lightemacs-module-setq winner
     winner-boring-buffers '("*Completions*"
                             "*Minibuf-0*"
                             "*Minibuf-1*"

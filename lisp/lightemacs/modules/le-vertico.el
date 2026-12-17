@@ -37,7 +37,7 @@
     vertico-mode
     '(lightemacs-on-first-input-hook))
 
-  (lightemacs-module-setq-maybe vertico
+  (lightemacs-module-setq vertico
     vertico-scroll-margin 0
     vertico-count 16
     vertico-resize 'grow-only
@@ -65,7 +65,7 @@
   ;; `vertico-sort-function' set to nil. Load `vertico-sort' explicitly and
   ;; restore the default history-based sorting function.
   (require 'vertico-sort)
-  (lightemacs-module-setq-maybe vertico
+  (lightemacs-module-setq vertico
     vertico-sort-function #'vertico-sort-history-length-alpha)
 
   ;; Prefix current candidate with arrow

@@ -45,7 +45,7 @@
              outline-indent-close-folds
              outline-indent-toggle-level-at-point)
   :init
-  (lightemacs-module-setq-maybe outline-indent
+  (lightemacs-module-setq outline-indent
     outline-indent-ellipsis lightemacs-ellipsis)
 
   (lightemacs-module-hooks outline-indent-minor

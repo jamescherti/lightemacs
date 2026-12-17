@@ -27,7 +27,7 @@
     show-paren-mode
     '(lightemacs-on-first-buffer-hook))
 
-  (lightemacs-module-setq-maybe paren
+  (lightemacs-module-setq paren
     show-paren-delay 0.08))
 
 (provide 'le-paren)

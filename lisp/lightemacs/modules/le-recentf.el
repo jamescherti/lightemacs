@@ -125,7 +125,7 @@ repeating idle timer. Otherwise, cancel the active timer."
   (lightemacs-module-bind recentf
     (keymap-global-set "C-c f" #'recentf))
 
-  (lightemacs-module-setq-maybe recentf
+  (lightemacs-module-setq recentf
     ;; Settings
     recentf-max-menu-items 10
     recentf-max-saved-items 750

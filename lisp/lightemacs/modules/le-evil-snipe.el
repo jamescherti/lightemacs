@@ -30,7 +30,7 @@
              evil-snipe-local-mode)
 
   :init
-  (lightemacs-module-setq-maybe evil-snipe
+  (lightemacs-module-setq evil-snipe
     ;; Enable smart case sensitivity: uppercase searches are case-sensitive,
     ;; lowercase are case-insensitive
     evil-snipe-smart-case t

@@ -33,7 +33,7 @@
   :ensure nil ; This is part of corfu
   :commands corfu-popupinfo-mode
   :init
-  (lightemacs-module-setq-maybe corfu-popupinfo
+  (lightemacs-module-setq corfu-popupinfo
     corfu-popupinfo-delay '(1.25 . 0.5)
     corfu-popupinfo-max-width 70
     corfu-popupinfo-max-height 15)

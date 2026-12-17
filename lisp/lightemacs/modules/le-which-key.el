@@ -27,7 +27,7 @@
     which-key-mode
     '(lightemacs-after-init-hook))
 
-  (lightemacs-module-setq-maybe which-key
+  (lightemacs-module-setq which-key
     ;; Maximum number of columns displayed. nil lets which-key choose
     ;; automatically. Benefit: Adjusts to available space dynamically. Drawback:
     ;; Can result in inconsistent layout across sessions.

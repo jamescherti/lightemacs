@@ -31,7 +31,7 @@
     (with-eval-after-load 'marginalia
       (define-key minibuffer-local-map (kbd "M-A") #'marginalia-cycle)))
 
-  (lightemacs-module-setq-maybe marginalia
+  (lightemacs-module-setq marginalia
     marginalia-max-relative-age 0
     marginalia-align 'right))
 

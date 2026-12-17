@@ -39,7 +39,7 @@
              treesit-fold-open-recursively
              treesit-fold-line-comment-mode)
   :init
-  (lightemacs-module-setq-maybe treesit-fold
+  (lightemacs-module-setq treesit-fold
     treesit-fold-line-count-show t
     treesit-fold-line-count-format lightemacs-ellipsis)
 

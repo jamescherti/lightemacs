@@ -31,7 +31,7 @@
 
   :init
   (setq dtrt-indent-global-modes (copy-sequence lightemacs-text-editing-modes))
-  (lightemacs-module-setq-maybe dtrt-indent
+  (lightemacs-module-setq dtrt-indent
     dtrt-indent-verbosity (if init-file-debug 1 0)
     dtrt-indent-max-lines 1900  ; Faster
     ;; We're using `dtrt-indent'

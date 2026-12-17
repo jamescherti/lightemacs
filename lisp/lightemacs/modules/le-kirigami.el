@@ -57,7 +57,7 @@
              kirigami-close-folds-except-current
              kirigami-close-folds)
   :init
-  (lightemacs-module-setq-maybe kirigami
+  (lightemacs-module-setq kirigami
     kirigami-show-menu-bar t
     kirigami-show-context-menu t
     kirigami-menu-bar-label "Folds"

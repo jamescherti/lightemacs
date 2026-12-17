@@ -46,7 +46,7 @@
     diff-hl-flydiff-mode
     '(global-diff-hl-mode-hook))
 
-  (lightemacs-module-setq-maybe diff-hl
+  (lightemacs-module-setq diff-hl
     diff-hl-draw-borders nil
     diff-hl-show-staged-changes nil  ; Realtime feedback
     diff-hl-update-async t  ; Do not block Emacs
