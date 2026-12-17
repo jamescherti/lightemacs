@@ -738,6 +738,24 @@ If you install Lightemacs in `~/.emacs.d/`, the directory structure is as follow
 
 ## Customizations
 
+### Inhibiting module defaults, keybindings, and target hooks
+
+Modules install their configuration through Lightemacs macros, which automatically define customization variables. A module may expose:
+
+- `lightemacs-<name>-inhibit-defaults`: When non-nil, skip the default settings installed by the module (use this to configure the package yourself).
+- `lightemacs-<name>-inhibit-keybindings`: When non-nil, skip the keybindings installed by the module (use this to define your own bindings).
+- `lightemacs-<name>-target-hooks`: The list of hooks where the module enables its minor mode. Setting this variable replaces the default list of hooks.
+
+The `<name>` component is the name used in the module source (usually the package name, such as `consult`). To find the variables provided by a module, look at its file in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory, or inspect the candidate variable name with `C-h v` after the module is loaded.
+
+Set these variables in `~/.emacs.d/lisp/local/config.el`, which is loaded before any module, so the values you set there take precedence. For example:
+
+```elisp
+;; Skip the default settings installed for consult, then configure it manually
+(setq lightemacs-consult-inhibit-defaults t)
+(setq consult-async-min-input 5)
+```
+
 ### Package manager selection
 
 Lightemacs allows choosing the package manager through the `lightemacs-package-manager` variable. This variable determines the underlying system used for installation, dependency resolution, and configuration of packages.
