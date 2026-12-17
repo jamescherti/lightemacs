@@ -320,7 +320,7 @@ FILENAME is the full or relative path of the file as a string."
     filename))
 
 (defun lightemacs-load-user-init (file &optional no-error)
-  "Load a file of Lisp init file named FILENAME.
+  "Load the Emacs Lisp init file named FILE.
 If optional second arg NO-ERROR is non-nil, report no error if FILE doesn't
   exist."
   (if lightemacs-load-compiled-init-files
@@ -421,8 +421,8 @@ The execution follows this priority:
 (defun lightemacs--edit-file (filename template)
   "Visit FILENAME, creating its parent directory if necessary.
 If FILENAME is new and its buffer is empty, insert TEMPLATE and move point
-to the start of the third line, or to the end if it has fewer lines.
-Suppress Auto Insert during the visit.  Display the buffer and return it."
+to the beginning of the buffer.  Suppress Auto Insert during the visit.
+Display the buffer and return it."
   (let ((file (expand-file-name filename)))
     (make-directory (file-name-directory file) t)
     (let ((buffer (let ((auto-insert nil))
