@@ -85,7 +85,6 @@
     (setq gc-cons-threshold most-positive-fixnum)
     (setq gc-cons-percentage 1.0)
     (defvar lightemacs-byte-compile-additional-directories nil)
-    (defvar lightemacs-byte-and-native-compile-after-load)
 
     ;; Paths
     (setq lightemacs-user-directory user-emacs-directory)
@@ -174,33 +173,15 @@
                                      minimal-emacs-user-directory)))
       (if (fboundp 'lightemacs-byte-and-native-compile)
           (progn
+            ;; Register before loading config.el so that config.el and
+            ;; everything it loads are compiled by the hook after loading. To
+            ;; disable compilation, remove `lightemacs-byte-and-native-compile'
+            ;; from `after-load-functions' (e.g. from within config.el).
+            (add-hook 'after-load-functions #'lightemacs-byte-and-native-compile)
+
             ;; config.el is user-created and is legitimately absent on a
             ;; fresh install, so skip it instead of crashing startup.
-            (load config-file t (not (bound-and-true-p init-file-debug)))
-
-            ;; Register after loading config.el: users must be able to
-            ;; disable compilation (e.g. set
-            ;; `lightemacs-byte-and-native-compile-after-load' to nil) from
-            ;; within config.el before anything this file compiles.
-            (if (fboundp 'lightemacs-byte-and-native-compile)
-                (add-hook 'after-load-functions #'lightemacs-byte-and-native-compile)
-              (error "Undefined: `lightemacs-byte-and-native-compile'"))
-
-            (when lightemacs-byte-and-native-compile-after-load
-              ;; Compile config.el explicitly: it was loaded before
-              ;; `after-load-functions' was registered.  config-file has no
-              ;; extension and the compilation check requires ".el", so pass
-              ;; the source name; skip it when it does not exist.
-              (when (file-regular-p (concat config-file ".el"))
-                (lightemacs-byte-and-native-compile (concat config-file ".el")))
-
-              (let ((early-init-file (expand-file-name "early-init.el"
-                                                       lightemacs-user-directory))
-                    (init-file (expand-file-name "init.el" lightemacs-user-directory)))
-                (let ((lightemacs-byte-compile-additional-directories
-                       (list lightemacs-user-directory)))
-                  (lightemacs-byte-and-native-compile early-init-file)
-                  (lightemacs-byte-and-native-compile init-file)))))
+            (load config-file t (not (bound-and-true-p init-file-debug))))
         (error "Undefined: `lightemacs-byte-and-native-compile'"))
 
       ;; Run hooks: `lightemacs-pre-early-init-hook'

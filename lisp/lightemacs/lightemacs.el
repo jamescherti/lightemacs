@@ -128,23 +128,6 @@ to Emacs standard behavior.")
 (defvar lightemacs-after-modules-hook nil
   "Hook run after loading modules in init.el.")
 
-(defvar lightemacs-byte-and-native-compile-after-load t
-  "Non-nil means byte-compile eligible Lisp source files after loading them.
-When non-nil, Files under `lightemacs-lisp-directory' are always byte-compiled,
-including those in subdirectories. Use
-`lightemacs-byte-compile-additional-directories' to allow source files in other
-directory trees.
-
-Byte compilation can improve execution speed on subsequent loads. When Emacs
-loads the resulting .elc file, its just-in-time (JIT) native compiler can
-compile the Lisp source to machine code for faster execution.
-
-Compilation runs only if the destination is writable and the bytecode is missing
-or older than the source.
-
-When `compile-angel-on-load-mode' is active, Lightemacs leaves compilation to
-Compile Angel.")
-
 (defvar lightemacs-byte-compile-additional-directories nil
   "Additional directories where Lightemacs may byte-compile loaded sources.
 Each entry must be an absolute directory name and includes its subdirectories.
@@ -559,8 +542,7 @@ When ANY-DIRECTORY is non-nil, FILE is eligible for compilation even if it is
 outside `lightemacs-lisp-directory' and all directories listed in
 `lightemacs-byte-compile-additional-directories'."
   (condition-case err
-      (when (and lightemacs-byte-and-native-compile-after-load
-                 (not (bound-and-true-p compile-angel-on-load-mode))
+      (when (and (not (bound-and-true-p compile-angel-on-load-mode))
                  file
                  (not (string-suffix-p ".eln" file)))
         (let ((el-file file))
