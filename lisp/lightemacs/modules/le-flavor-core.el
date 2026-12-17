@@ -15,7 +15,7 @@
 
 (require 'lightemacs)
 
-(lightemacs-module-load
+(lightemacs-load-module
  '(le-theme
 
    ;; Default settings (minibuffer, Emacs...) Configure enhanced default

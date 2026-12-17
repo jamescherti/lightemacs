@@ -406,7 +406,7 @@ Lightemacs is assembled from *modules*: self-contained Emacs Lisp files that con
 - `~/.emacs.d/lisp/lightemacs/modules/`: modules bundled with Lightemacs.
 - `~/.emacs.d/lisp/local/modules/`: your personal modules.
 
-Both directories are added to the `load-path`, and modules are loaded in order from the `lightemacs-modules` list, which you set in `~/.emacs.d/lisp/local/config.el`. `init.el` loads them at the end of initialization with `lightemacs-module-load`.
+Both directories are added to the `load-path`, and modules are loaded in order from the `lightemacs-modules` list, which you set in `~/.emacs.d/lisp/local/config.el`. `init.el` loads them at the end of initialization with `lightemacs-load-module`.
 
 ### Loading modules before and after init
 

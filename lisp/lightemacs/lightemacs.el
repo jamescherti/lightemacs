@@ -702,11 +702,30 @@ If `lightemacs-NAME-inhibit-defaults' is non-nil, skip BODY."
        (unless (bound-and-true-p ,inhibit-var)
          ,@body))))
 
-(defun lightemacs-module-load (modules)
-  "Load the features in MODULES in order using `load-path'."
+(defun lightemacs-load-module (modules)
+  "Load the features in MODULES in order using `load-path'.
+
+MODULES is a list of module feature symbols.
+
+When called interactively, MODULES is a single module chosen with
+completion among the unloaded modules found in
+`lightemacs-builtin-modules-directory' and
+`lightemacs-local-modules-directory'.
+
+Modules loaded after init take effect immediately: startup hooks in
+`lightemacs-startup-hooks' have already run, so the macro
+lightemacs-module-hooks calls mode functions directly instead of
+waiting for hooks that can no longer fire."
+  (interactive
+   (let ((candidates (lightemacs--module-candidates)))
+     (unless candidates
+       (user-error "No unloaded modules found"))
+     (list (list (intern (completing-read "Load module: " candidates nil t))))))
   (dolist (feature-symbol modules)
     (lightemacs-verbose-message "Load module: %s" feature-symbol)
-    (require feature-symbol)))
+    (require feature-symbol))
+  (when (called-interactively-p 'interactive)
+    (message "Loaded Lightemacs module: %s" (car modules))))
 
 (defun lightemacs--module-candidates ()
   "Return the list of unloaded module symbols in the module directories.
@@ -723,25 +742,6 @@ not been provided yet."
                         (memq feature candidates))
               (push feature candidates))))))
     (nreverse candidates)))
-
-(defun lightemacs-load-module (module)
-  "Interactively select a Lightemacs module and load it.
-
-Offer completion over the unloaded modules found in
-`lightemacs-builtin-modules-directory' and
-`lightemacs-local-modules-directory', then load MODULE with require.
-
-Modules loaded after init take effect immediately: startup hooks in
-`lightemacs-startup-hooks' have already run, so the macro
-lightemacs-module-hooks calls mode functions directly instead of
-waiting for hooks that can no longer fire."
-  (interactive
-   (let ((candidates (lightemacs--module-candidates)))
-     (unless candidates
-       (user-error "No unloaded modules found"))
-     (list (intern (completing-read "Load module: " candidates nil t)))))
-  (lightemacs-module-load (list module))
-  (message "Loaded Lightemacs module: %s" module))
 
 ;;; Core CLI tools
 

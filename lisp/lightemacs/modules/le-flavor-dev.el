@@ -15,7 +15,7 @@
 
 (require 'lightemacs)
 
-(lightemacs-module-load
+(lightemacs-load-module
  '(;; Auto compile all .el files
    le-exec-path-from-shell
 

@@ -46,7 +46,7 @@
 
 ;; Declare this after `lightemacs-module-hooks' to ensure defvar contains the
 ;; default values above
-(lightemacs-module-load '(le-outline-indent))
+(lightemacs-load-module '(le-outline-indent))
 
 ;;; Outline
 
@@ -98,7 +98,7 @@
 
 ;; Declare this after `lightemacs-module-hooks' to ensure defvar contains the
 ;; default values above
-(lightemacs-module-load '(le-hideshow))
+(lightemacs-load-module '(le-hideshow))
 
 ;;; treesit-fold
 
@@ -176,11 +176,11 @@
 
   ;; Declare this after `lightemacs-module-hooks' to ensure defvar contains the
   ;; default values above
-  (lightemacs-module-load '(le-treesit-fold)))
+  (lightemacs-load-module '(le-treesit-fold)))
 
 ;;; Kirigami
 
-(lightemacs-module-load '(le-kirigami))
+(lightemacs-load-module '(le-kirigami))
 
 ;;; Provide
 

@@ -15,7 +15,7 @@
 
 (require 'lightemacs)
 
-(lightemacs-module-load
+(lightemacs-load-module
  '(le-flavor-dev
    le-compile-angel
 

@@ -15,7 +15,7 @@
 
 (require 'lightemacs)
 
-(lightemacs-module-load
+(lightemacs-load-module
  '(le-flavor-core
 
    ;; Preserve the minibuffer history between sessions. It saves the history of

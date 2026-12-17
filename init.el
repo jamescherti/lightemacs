@@ -245,8 +245,8 @@ an `unwind-protect', so it happens even if a hook function signals an error."
 
 ;;; Load modules
 
-(lightemacs-module-load lightemacs-core-modules)
-(lightemacs-module-load lightemacs-modules)
+(lightemacs-load-module lightemacs-core-modules)
+(lightemacs-load-module lightemacs-modules)
 
 ;;; Run hooks: `lightemacs-after-modules-hook'
 

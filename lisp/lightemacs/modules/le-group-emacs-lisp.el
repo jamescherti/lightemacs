@@ -15,7 +15,7 @@
 
 (require 'lightemacs)
 
-(lightemacs-module-load
+(lightemacs-load-module
  '(;; Enable `highlight-defined-mode', a minor mode that highlights defined
    ;; Emacs Lisp symbols in `emacs-lisp-mode' buffers.
    le-highlight-defined

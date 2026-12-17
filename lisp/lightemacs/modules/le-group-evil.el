@@ -20,7 +20,7 @@
 
 (require 'lightemacs)
 
-(lightemacs-module-load
+(lightemacs-load-module
  '(;; evil and evil-collection
    le-evil
    le-evil-collection
