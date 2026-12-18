@@ -128,21 +128,31 @@ Note that this should end with a directory separator.")
 (defvar minimal-emacs--early-init-loaded nil)
 (defun minimal-emacs--check-success ()
   "Verify that the Emacs configuration has loaded successfully."
-  (unless minimal-emacs--init-loaded
-    (cond
-     ((not (bound-and-true-p minimal-emacs--early-init-loaded))
-      (error (concat "Startup failed: the early-init.el file failed to "
-                     "load. Debug by starting Emacs with: --debug-init")))
+  (display-warning
+   'minimal-emacs
+   (cond
+    ((not (bound-and-true-p minimal-emacs--init-loaded))
+     (if (or (file-exists-p (expand-file-name "~/.emacs.el"))
+             (file-exists-p (expand-file-name "~/.emacs")))
+         (concat "Emacs ignored loading 'init.el'. Please ensure that "
+                 "files such as ~/.emacs or ~/.emacs.el do not exist, as "
+                 "they may be preventing Emacs from loading "
+                 "the 'init.el' file")
+       (concat "Startup failed: the init.el file failed to "
+               "load. Debug by starting Emacs with: --debug-init")))
 
-     ((or (file-exists-p (expand-file-name "~/.emacs.el"))
-          (file-exists-p (expand-file-name "~/.emacs")))
-      (error (concat "Emacs ignored loading 'init.el'. Please ensure that "
-                     "files such as ~/.emacs or ~/.emacs.el do not exist, as "
-                     "they may be preventing Emacs from loading "
-                     "the 'init.el' file")))
+    ((not (bound-and-true-p minimal-emacs--early-init-loaded))
+     (concat "Startup failed: the early-init.el file failed to "
+             "load. Debug by starting Emacs with: --debug-init"))
 
-     (t
-      (error "Configuration error. Debug by starting Emacs with: --debug-init")))))
+    ((bound-and-true-p init-file-had-error)
+     (format "Startup failed while loading %s. See *Messages*."
+             (or user-init-file "the init file")))
+
+    (t
+     (concat "Configuration error. Debug by starting Emacs with: "
+             "--debug-init")))
+   :error))
 
 (unless noninteractive
   (add-hook 'emacs-startup-hook #'minimal-emacs--check-success 102))
