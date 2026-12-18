@@ -9,7 +9,7 @@
 
 [Lightemacs](https://github.com/jamescherti/lightemacs) is a fast and lightweight Emacs configuration:
 
-- **Fast:** Your entire configuration is natively compiled, and most packages remain deferred until triggered by hooks, keybindings, or file associations. It also configures built-in and third-party settings to improve responsiveness out of the box.
+- **Fast:** Your entire Emacs configuration is natively compiled, and most packages remain deferred until triggered by hooks, keybindings, or file associations. It also configures built-in and third-party settings to improve responsiveness out of the box.
 - **Lightweight:** Load only the modules you need. Passing an empty module list reduces the configuration directly to a base minimal-emacs.d setup.
 
 ## Why choose Lightemacs?
@@ -28,13 +28,17 @@ Instead of imposing a proprietary macro system or locking you into a single pack
 
 ## Quick Start
 
-You need Emacs 29.1 or newer and Git. Clone the repository into `~/.emacs.d`:
+You need Emacs 29.1 or newer and Git.
+
+Step 1: Clone the repository into `~/.emacs.d`:
 
 ```sh
 git clone --depth 1 https://github.com/jamescherti/lightemacs ~/.emacs.d
 ```
 
-Start Emacs and wait for the initial package installation to complete. Open your user configuration with `M-x lightemacs-edit-config` and add the following to your `config.el`:
+Step 2: Start Emacs and wait for the initial package installation to complete. By default, it will configure the [le-flavor-dev](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/le-flavor-dev.el) flavor.
+
+Step 3: Open your user configuration with `M-x lightemacs-edit-config` and add the following to your `~/.emacs.d/lisp/local/config.el`:
 
 ```elisp
 ;;; config.el --- Lightemacs Configuration -*- lexical-binding: t; -*-
@@ -59,7 +63,7 @@ Start Emacs and wait for the initial package installation to complete. Open your
 ;;; config.el ends here
 ```
 
-You can customize Emacs by adding ready-to-use modules to the `lightemacs-modules` list (see below). Lightemacs ships with **over 100 built-in Lightemacs modules** in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory.
+You can customize Emacs by adding ready-to-use modules to the `lightemacs-modules` list (see below). Lightemacs ships with **over 109 built-in Lightemacs modules** in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory.
 
 ## Features:
 
