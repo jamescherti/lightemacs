@@ -130,34 +130,25 @@
 
 ;;; auto-mode-alist
 
-(nconc auto-mode-alist
-       '(("\\.ebuild\\'" . sh-mode) ; Gentoo ebuilds
-
-         ("/Makefile\\.in\\'" . makefile-gmake-mode)
-
-         ("/LICENSE\\'" . text-mode)
-         ("rc\\'" . conf-mode)
-
-         ;; Linux
-         ("\\.service\\'" . conf-mode) ; PKGBUILD / systemd service
-         ("\\.socket\\'" . conf-mode)
-         ("\\.timer\\'" . conf-mode)
-         ("\\.target\\'" . conf-mode)
-         ("\\.mount\\'" . conf-mode)
-         ("\\.path\\'" . conf-mode)
-         ("\\.info\\(\\.gz\\)?\\'" . Info-on-current-buffer)
-         ("/hosts\\'" . conf-space-mode)
-         ("/\\.ssh/known_hosts\\'" . conf-space-mode)
-
-         ;; Arch Linux
-         ("\\.install\\'" . sh-mode)     ; PKGBUILD
-         ("\\.hook\\'" . conf-mode) ; /usr/share/libalpm/hooks/
-
-         ;; Python
-         ("/\\.pylintrc\\'" . conf-mode)
-
-         ("/Eask\\'" . emacs-lisp-mode)
-         ("/Cask\\'" . emacs-lisp-mode)))
+(dolist (entry '(("\\.ebuild\\'" . sh-mode)
+                 ("/Makefile\\.in\\'" . makefile-gmake-mode)
+                 ("/LICENSE\\'" . text-mode)
+                 ("/[^/]*rc\\'" . conf-mode)
+                 ("\\.cnf\\'" . conf-unix-mode) ; MySQL/Mariadb (e.g., .my.cnf)
+                 ("\\.service\\'" . conf-unix-mode)
+                 ("\\.socket\\'" . conf-unix-mode)
+                 ("\\.timer\\'" . conf-unix-mode)
+                 ("\\.target\\'" . conf-unix-mode)
+                 ("\\.mount\\'" . conf-unix-mode)
+                 ("\\.path\\'" . conf-unix-mode)
+                 ("/hosts\\'" . conf-space-mode)
+                 ("/\\.ssh/known_hosts\\'" . conf-space-mode)
+                 ("\\.install\\'" . sh-mode)
+                 ("\\.hook\\'" . conf-mode)
+                 ("/\\.pylintrc\\'" . conf-mode)
+                 ("/Eask\\'" . emacs-lisp-mode)
+                 ("/Cask\\'" . emacs-lisp-mode)))
+  (add-to-list 'auto-mode-alist entry))
 
 ;;; `proced'
 
