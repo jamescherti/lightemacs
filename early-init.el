@@ -200,11 +200,18 @@
       ;; Load minimal-emacs.d early-init.el
       (lightemacs-load-user-init minimal-emacs-early-init)
 
+      ;; Prevent minimal-emacs.d early-init.el from overwriting
+      ;; `minimal-emacs--early-init-loaded'.
+      (setq minimal-emacs--early-init-loaded nil)
+
       ;; TODO Change this in minimal-emacs.d after testing
       (setq use-package-always-ensure t)
 
       ;; Run hooks: `lightemacs-post-early-init-hook'
-      (run-hooks 'lightemacs-post-early-init-hook))))
+      (run-hooks 'lightemacs-post-early-init-hook)
+
+      ;; Sucess
+      (setq minimal-emacs--early-init-loaded t))))
 
 ;; Local variables:
 ;; byte-compile-warnings: (not free-vars)

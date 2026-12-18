@@ -62,8 +62,12 @@
 ;;; Load: init.el
 
 (if (boundp 'minimal-emacs-user-directory)
-    (lightemacs-load-user-init
-     (expand-file-name "init.el" minimal-emacs-user-directory))
+    (progn
+      (lightemacs-load-user-init
+       (expand-file-name "init.el" minimal-emacs-user-directory))
+      ;; Prevent minimal-emacs.d init.el from overwriting
+      ;; `minimal-emacs--init-loaded'.
+      (setq minimal-emacs--init-loaded nil))
   (error "Undefined: minimal-emacs-user-directory"))
 
 ;;; Configure the package manager
@@ -251,6 +255,10 @@ an `unwind-protect', so it happens even if a hook function signals an error."
 ;;; Run hooks: `lightemacs-after-modules-hook'
 
 (run-hooks 'lightemacs-after-modules-hook)
+
+;;; Success
+
+(setq minimal-emacs--init-loaded t)
 
 ;;; End
 
