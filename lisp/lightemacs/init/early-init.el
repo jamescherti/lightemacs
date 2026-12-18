@@ -6,7 +6,7 @@
 ;; URL: https://github.com/jamescherti/minimal-emacs.d
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: maint
-;; Version: 1.6.0
+;; Version: 1.6.1
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;;; Commentary:
@@ -124,14 +124,22 @@ Note that this should end with a directory separator.")
 ;; Prefer loading newer compiled files
 (setq load-prefer-newer t)
 
-(defvar minimal-emacs--success nil)
+(defvar minimal-emacs--init-loaded nil)
+(defvar minimal-emacs--early-init-loaded nil)
 (defun minimal-emacs--check-success ()
   "Verify that the Emacs configuration has loaded successfully."
-  (unless minimal-emacs--success
+  (unless minimal-emacs--init-loaded
     (cond
+     ((not (bound-and-true-p minimal-emacs--early-init-loaded))
+      (error (concat "Startup failed: the early-init.el file failed to "
+                     "load. Debug by starting Emacs with: --debug-init")))
+
      ((or (file-exists-p (expand-file-name "~/.emacs.el"))
           (file-exists-p (expand-file-name "~/.emacs")))
-      (error "Emacs ignored loading 'init.el'. Please ensure that files such as ~/.emacs or ~/.emacs.el do not exist, as they may be preventing Emacs from loading the 'init.el' file"))
+      (error (concat "Emacs ignored loading 'init.el'. Please ensure that "
+                     "files such as ~/.emacs or ~/.emacs.el do not exist, as "
+                     "they may be preventing Emacs from loading "
+                     "the 'init.el' file")))
 
      (t
       (error "Configuration error. Debug by starting Emacs with: --debug-init")))))
@@ -540,6 +548,8 @@ this stage of initialization."
 
 (when minimal-emacs-load-post-early-init
   (minimal-emacs-load-user-init "post-early-init.el"))
+
+(setq minimal-emacs--early-init-loaded t)
 
 ;; Local variables:
 ;; byte-compile-warnings: (not free-vars)
