@@ -7,16 +7,17 @@
 <img src="https://jamescherti.com/misc/lightemacs-m.png" width="40%" />
 </p>
 
-[Lightemacs](https://github.com/jamescherti/lightemacs) is a fast and lightweight Emacs configuration:
+[**Lightemacs**](https://github.com/jamescherti/lightemacs) is a fast, lightweight Emacs configuration that works out of the box: start Emacs, and a modern editing environment is already there (completion, search, persistent undo, code folding, and responsiveness tuning included), without a framework, a DSL, or a CLI to maintain.
 
-- **Fast:** Your entire Emacs configuration is natively compiled, and most packages remain deferred until triggered by hooks, keybindings, or file associations. It also configures built-in and third-party settings to improve responsiveness out of the box.
-- **Lightweight:** Load only the modules you need. Passing an empty module list reduces the configuration directly to a base minimal-emacs.d setup.
+- **Fast:** Built on the optimized init files of [minimal-emacs.d](https://github.com/jamescherti/minimal-emacs.d). Your entire Lightemacs configuration is byte-compiled and natively compiled, most packages remain deferred until triggered by hooks, keybindings, or file associations, and built-in and third-party settings are tuned so input feels instant.
+- **Lightweight:** Load only the modules you need. Passing an empty module list reduces the configuration directly to a base minimal-emacs.d setup, and you can even add a module on the fly in a running session with `M-x lightemacs-load-module`, no restart required.
+- **No lock-in:** Configuration is plain Emacs Lisp, and changes take effect the next time you start Emacs, with no custom DSL and no CLI tool to run after every edit. Choose between `package.el`, `straight.el`, or `elpaca`, and treat evil-mode and other tools as optional modules.
 
 ## Why choose Lightemacs?
 
-Unlike Doom Emacs and Spacemacs, which provide opinionated, batteries-included environments built around custom configuration DSLs, CLI tools, and deep evil-mode integration, Lightemacs starts from a `minimal-emacs.d` foundation and stays close to standard Emacs Lisp.
+Doom Emacs and Spacemacs provide opinionated, batteries-included environments built around custom configuration DSLs, CLI tools, and deep evil-mode integration. Lightemacs takes the opposite approach: it starts from a `minimal-emacs.d` foundation and stays close to standard Emacs Lisp, so the configuration that makes Emacs fast and modern remains *your* configuration, not a framework's.
 
-Instead of imposing a proprietary macro system or locking you into a single package manager, Lightemacs lets you choose between `package.el`, `straight.el`, or `elpaca` and opt into individual features as needed, treating evil-mode and other tools as optional modules.
+If you have kept vanilla Emacs precisely because you did not want to learn a distribution's macro system or give up `package.el`, but still want the startup speed and completion stack of a distribution, Lightemacs was made for you.
 
 | Feature                 | Lightemacs                                                                                   | Doom Emacs                                                                                               | Spacemacs                                                                                          |
 |-------------------------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
@@ -63,7 +64,7 @@ Step 3: Open your user configuration with `M-x lightemacs-edit-config` and add t
 ;;; config.el ends here
 ```
 
-You can customize Emacs by adding ready-to-use modules to the `lightemacs-modules` list (see below). Lightemacs ships with **over 109 built-in Lightemacs modules** in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory.
+You can customize Emacs by adding ready-to-use modules to the `lightemacs-modules` list (see below). Lightemacs ships with **108 built-in modules** in the [lisp/lightemacs/modules/](https://github.com/jamescherti/lightemacs/blob/main/lisp/lightemacs/modules/) directory.
 
 ## Features:
 
