@@ -54,7 +54,9 @@
 
     ;; Prevent the popup from closing when a typo results in zero matches.
     ;; This allows using Backspace to correct the input and restore candidates.
-    corfu-quit-no-match (if corfu-auto 'separator nil))
+    ;; TODO remove
+    ;; corfu-quit-no-match (if corfu-auto 'separator nil)
+    )
 
   (lightemacs-module-hooks corfu-global
     global-corfu-mode
