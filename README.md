@@ -3,15 +3,15 @@
 - Author: [James Cherti](https://www.jamescherti.com/)
 - License: GPL 3.0 or later
 
-<p align="center">
-<img src="https://jamescherti.com/misc/lightemacs-m.png" width="40%" />
-</p>
-
 [**Lightemacs**](https://github.com/jamescherti/lightemacs) is a fast, lightweight Emacs configuration that works out of the box: start Emacs, and a modern editing environment is already there (completion, search, persistent undo, code folding, and responsiveness tuning included), without a framework, a DSL, or a CLI to maintain.
 
 - **Fast:** Built on the optimized init files of [minimal-emacs.d](https://github.com/jamescherti/minimal-emacs.d). Your entire Lightemacs configuration is byte-compiled and natively compiled, most packages remain deferred until triggered by hooks, keybindings, or file associations, and built-in and third-party settings are tuned so input feels instant.
 - **Lightweight:** Load only the modules you need. Passing an empty module list reduces the configuration directly to a base minimal-emacs.d setup, and you can even add a module on the fly in a running session with `M-x lightemacs-load-module`, no restart required.
 - **No lock-in:** Configuration is plain Emacs Lisp, and changes take effect the next time you start Emacs, with no custom DSL and no CLI tool to run after every edit. Choose between `package.el`, `straight.el`, or `elpaca`, and treat evil-mode and other tools as optional modules.
+
+<p align="center">
+<img src="https://jamescherti.com/misc/lightemacs-m.png" width="40%" />
+</p>
 
 ## Why choose Lightemacs?
 
