@@ -32,19 +32,19 @@
   :if (not (daemonp))
   :commands (server-running-p
              server-start)
-  :init
-  (lightemacs-module-hooks server
-    lightemacs-server--start
-    '(lightemacs-after-init-hook))
-
   :preface
-  (defun lightemacs-server--start ()
+  (defun lightemacs-server--start (&optional _ignored)
     "Start the Emacs server if no server process is currently active.
 This function checks whether a server is already running. If no active server is
 detected, it initializes a new server instance."
     (unless (server-running-p)
       (let ((inhibit-message lightemacs-server-quiet))
-        (server-start)))))
+        (server-start))))
+
+  :init
+  (lightemacs-module-hooks server
+    lightemacs-server--start
+    '(lightemacs-after-init-hook)))
 
 (provide 'le-server)
 
