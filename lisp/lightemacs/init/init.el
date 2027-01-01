@@ -29,10 +29,9 @@
   (error (concat "Startup failed: the early-init.el file failed to "
                  "load. Debug by starting Emacs with: --debug-init")))
 
-(if (fboundp 'minimal-emacs-load-user-init)
-    (when minimal-emacs-load-pre-init
-      (minimal-emacs-load-user-init "pre-init.el"))
-  (error "The early-init.el file failed to load"))
+(when (and minimal-emacs-load-pre-init
+           (fboundp 'minimal-emacs-load-user-init))
+  (minimal-emacs-load-user-init "pre-init.el"))
 
 ;;; Before package
 
